@@ -1,0 +1,16 @@
+# 备份与旧版文件
+*.bak
+index -五運六氣推演頁面.html
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# IDE / 工具缓存
+.workbuddy-ai/

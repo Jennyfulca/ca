@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>东方针灸中医馆 · 先天体质辨识</title>
+<style>
+  :root{
+    --bg:#F7F2E7; --card:#FFFDF8; --sand:#EFE3D0; --sand-d:#E6D6BD;
+    --ink:#33312B; --green:#2F5D34; --green-d:#234A28; --orange:#C26A3C;
+    --line:#E0D2BA; --muted:#6F6657; --fs:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.9;font-size:var(--fs);padding:22px 14px 64px;}
+  .wrap{max-width:720px;margin:0 auto;}
+  .name-input{margin-top:14px;width:100%;padding:14px 12px;border:2px solid var(--line);border-radius:10px;
+    background:#fff;font-size:17px;font-family:inherit;color:var(--ink);box-sizing:border-box;min-height:50px;}
+  .name-input::placeholder{color:#b3a890;}
+  header{text-align:center;margin-bottom:20px;}
+  .seal{display:inline-block;background:var(--orange);color:#fff;font-size:16px;letter-spacing:3px;
+    padding:7px 18px;border-radius:6px;margin-bottom:12px;font-weight:bold;}
+  h1{font-size:30px;color:var(--green-d);letter-spacing:2px;line-height:1.4;}
+  .sub{color:var(--muted);font-size:16px;margin-top:8px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 18px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+  .card-title{font-size:22px;color:var(--green-d);font-weight:bold;text-align:center;margin-bottom:6px;letter-spacing:1px;}
+  .card-title::before,.card-title::after{content:"❖";color:var(--orange);font-size:15px;margin:0 8px;vertical-align:middle;}
+  label{display:block;font-size:19px;color:var(--green);margin-bottom:10px;font-weight:bold;}
+  .row{display:flex;gap:10px;flex-wrap:wrap;}
+  select{flex:1;min-width:0;padding:15px 6px;border:2px solid var(--line);border-radius:10px;
+    background:#fff;font-size:18px;font-family:inherit;color:var(--ink);text-align:center;min-height:52px;}
+  .btn{margin-top:18px;width:100%;padding:17px;border:none;border-radius:12px;background:var(--green);
+    color:#fff;font-size:20px;letter-spacing:3px;font-weight:bold;cursor:pointer;font-family:inherit;min-height:56px;}
+  .btn:active{background:var(--green-d);}
+  .btn-report{background:var(--orange);margin-top:14px;}
+  .btn-report:active{background:#a8562d;}
+  .result{display:none;}
+  .year-lead{font-size:16px;color:var(--muted);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .sub-card{background:var(--sand);border-radius:10px;padding:14px 15px;margin-top:13px;border-left:4px solid var(--orange);}
+  .row-title{font-size:19px;color:var(--green-d);font-weight:bold;margin-bottom:7px;}
+  .sub-card p{font-size:18px;margin-bottom:6px;}
+  .sub-card p:last-child{margin-bottom:0;}
+  .jing{color:var(--green);font-weight:bold;background:rgba(47,93,52,.06);padding:8px 10px;border-radius:6px;line-height:1.8;}
+  .sub-card b{color:var(--orange);}
+  .total{background:var(--sand-d);}
+  .quote{text-align:center;font-size:16px;color:var(--orange);font-style:italic;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);line-height:1.6;}
+  .warn{font-size:15px;color:var(--orange);background:#FBF1E8;border:1px solid #EAD3C2;padding:10px 12px;border-radius:8px;margin-top:12px;line-height:1.7;}
+  .gz{text-align:center;font-size:42px;color:var(--orange);letter-spacing:6px;margin:4px 0 2px;font-weight:bold;}
+  .gz-en{text-align:center;color:var(--muted);font-size:15px;margin-bottom:14px;}
+  .tag{display:inline-block;background:var(--green);color:#fff;font-size:15px;padding:6px 14px;border-radius:20px;margin:0 5px 8px 0;}
+  .sec{margin-top:15px;border-top:1px dashed var(--line);padding-top:13px;}
+  .sec h3{font-size:19px;color:var(--green-d);margin-bottom:7px;letter-spacing:1px;}
+  .sec p{font-size:18px;}
+  .sec.weak h3{color:var(--orange);}
+  .pill{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;}
+  .note{font-size:15px;color:var(--muted);background:var(--sand);border-left:3px solid var(--orange);padding:10px 12px;border-radius:6px;margin-top:10px;}
+  .weak-box{background:#FBF1E8;border:1px solid #EAD3C2;border-radius:10px;padding:14px 15px;margin-top:4px;}
+  .weak-box .row-title{color:var(--orange);}
+  .history{font-size:15px;color:var(--muted);}
+  .history h3{font-size:19px;color:var(--green-d);margin-bottom:8px;}
+  .history div{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px dotted var(--line);gap:10px;}
+  .history .hist-item{cursor:pointer;transition:background .15s;border-radius:8px;align-items:flex-start;}
+  .history .hist-item:hover{background:var(--sand);}
+  .history .hist-main{flex:1;color:var(--ink);line-height:1.5;}
+  .history .hist-side{color:var(--muted);font-size:13px;white-space:nowrap;}
+  .history .hist-open{color:var(--orange);font-weight:bold;white-space:nowrap;padding-left:8px;}
+  .history .hist-del{flex:0 0 auto;margin-left:4px;align-self:flex-start;background:#fff;border:1px solid #e3c9b4;border-radius:50%;
+    width:26px;height:26px;line-height:24px;text-align:center;color:#c0392b;font-size:15px;cursor:pointer;font-family:inherit;}
+  .history .hist-del:active{background:#fbeae6;}
+  .clear{background:none;border:none;color:var(--orange);cursor:pointer;font-size:15px;font-family:inherit;margin-top:10px;font-weight:bold;}
+  .disclaimer{font-size:14px;color:var(--muted);text-align:center;margin-top:22px;line-height:1.7;border-top:1px solid var(--line);padding-top:14px;}
+  footer{text-align:center;color:var(--orange);font-size:15px;margin-top:18px;letter-spacing:2px;}
+  .ver{text-align:center;color:var(--muted);font-size:12px;margin-top:4px;letter-spacing:1px;}
+
+  /* 报告弹层 —— 锁定字号 + 强制换行 + 禁止横向溢出 */
+  .modal{position:fixed;inset:0;background:rgba(40,30,20,.6);display:none;overflow-y:auto;overflow-x:hidden;z-index:50;padding:12px 8px 28px;-webkit-overflow-scrolling:touch;}
+  .modal.show{display:block;}
+  .modal-inner{max-width:660px;margin:0 auto;width:100%;}
+  .rpt-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 13px;box-shadow:0 6px 24px rgba(0,0,0,.18);width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:break-word!important;word-break:break-word!important;}
+  .rpt-head{text-align:center;border-bottom:2px solid var(--sand-d);padding-bottom:10px;margin-bottom:10px;}
+  .rpt-seal{display:inline-block;background:var(--orange);color:#fff;font-size:12px!important;letter-spacing:2px;padding:4px 11px;border-radius:6px;margin-bottom:7px;font-weight:bold;}
+  .rpt-title{font-size:16px!important;color:var(--green-d);font-weight:bold;letter-spacing:1px;line-height:1.35;}
+  .rpt-sub{color:var(--muted);font-size:11px!important;margin-top:4px;line-height:1.5;}
+  .rpt-birth{text-align:center;font-size:12px!important;color:var(--ink);background:var(--sand);border-radius:8px;padding:7px;margin-bottom:10px;line-height:1.55;word-break:break-word!important;}
+  .rpt-tags{text-align:center;margin-bottom:8px;line-height:1.4;}
+  .rpt-sec{margin-top:12px;max-width:100%;}
+  .rpt-sec h4{font-size:14.5px!important;color:var(--green-d);margin-bottom:5px;padding-left:10px;border-left:4px solid var(--orange);line-height:1.45;word-break:break-word!important;}
+  .rpt-sec.weak h4{color:var(--orange);border-left-color:var(--orange);}
+  .rpt-sec p{font-size:13px!important;line-height:1.75;margin:0;overflow-wrap:anywhere!important;word-break:break-word!important;white-space:normal!important;}
+  .rpt-sec b{color:var(--orange);font-weight:bold;}
+  .rpt-label{text-align:center;font-size:15px!important;color:var(--green-d);font-weight:bold;line-height:1.5;overflow-wrap:anywhere!important;word-break:break-word!important;white-space:normal!important;}
+  .rpt-note{margin-top:6px;background:#FCF6EE;border:1px dashed #E2CBB4;border-radius:9px;padding:8px 10px;font-size:11.5px!important;line-height:1.65;color:#7a5a3a;overflow-wrap:anywhere!important;word-break:break-word!important;white-space:normal!important;}
+  .rpt-box{background:#FBF1E8;border:1.5px solid var(--orange);border-radius:11px;padding:11px 13px;margin-top:8px;text-align:center;word-break:break-word!important;}
+  .rpt-box .rt{font-size:13.5px!important;color:var(--green-d);font-weight:bold;margin-bottom:4px;}
+  .rpt-box .rp{font-size:16px!important;color:var(--orange);font-weight:bold;letter-spacing:1px;}
+  .rpt-box .rn{font-size:11px!important;color:var(--muted);margin-top:4px;line-height:1.55;}
+  .rpt-disc{font-size:10.5px!important;color:var(--muted);text-align:center;margin-top:12px;line-height:1.65;border-top:1px dashed var(--line);padding-top:9px;word-break:break-word!important;}
+  .rpt-qr{text-align:center;margin-top:12px;max-width:100%;}
+  .rpt-qr canvas{width:168px!important;height:168px!important;border:6px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.12);border-radius:8px;max-width:100%;}
+  .rpt-qr .cap{font-size:11px!important;color:var(--muted);margin-top:7px;line-height:1.55;}
+  .rpt-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  .rbtn{flex:1 1 0;min-width:0!important;padding:13px 6px;border:none;border-radius:11px;background:var(--green);color:#fff;
+    font-size:15px!important;font-weight:bold;cursor:pointer;font-family:inherit;min-height:50px;}
+  .rbtn:active{background:var(--green-d);}
+  .rbtn.ghost{background:#fff;color:var(--green);border:2px solid var(--green);}
+  .rpt-imgbox{margin-top:14px;text-align:center;max-width:100%;overflow-x:hidden;}
+  .rpt-imgbox canvas{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.15);}
+  .rpt-hint{text-align:center;font-size:12px!important;color:var(--orange);margin-top:9px;line-height:1.55;}
+  .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:rgba(35,74,40,.95);color:#fff;
+    padding:12px 22px;border-radius:24px;font-size:16px;z-index:99;opacity:0;transition:opacity .25s;pointer-events:none;max-width:80%;text-align:center;}
+  .toast.show{opacity:1;}
+
+  .label-box{text-align:center;margin:8px 0 2px;}
+  .label-box .lt{font-size:16px;color:var(--muted);margin-bottom:5px;}
+  .label-box .ltag{display:inline-block;background:var(--green);color:#fff;font-size:19px;padding:9px 22px;border-radius:22px;font-weight:bold;letter-spacing:1px;}
+  .sec.avoid h3{color:var(--orange);}
+  .badge{display:inline-block;background:#FBF1E8;color:var(--orange);border:1.5px solid #EAD3C2;font-size:15px;padding:5px 14px;border-radius:18px;margin:8px 6px 0 0;font-weight:bold;}
+  .rpt-badges{text-align:center;margin-top:8px;}
+
+  /* ===== 图文食疗方 ===== */
+  .sec.recipe h3{color:var(--green-d);}
+  .rx-wrap{margin-top:4px;}
+  .rx-main{position:relative;background:linear-gradient(180deg,#FFFDF8 0%,#FBF6EC 100%);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+  .rx-fig{position:relative;background:#F6EEE1;border-bottom:1px solid var(--line);}
+  .rx-fig svg{display:block;width:100%;height:auto;}
+  /* 实物照片型插画（部分食疗方使用实拍图） */
+  .rx-fig.photo{background:#EFE7D8;overflow:hidden;}
+  .rx-fig.photo img{display:block;width:100%;height:auto;object-fit:cover;}
+  .rx-fig.photo .rx-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,74,40,.16) 0%,rgba(35,74,40,0) 26%);pointer-events:none;}
+  .rx-fig-hold{position:absolute;inset:0;pointer-events:none;}
+  .rx-fig-hold .rx-badge{position:absolute;top:10px;left:10px;}
+  .rx-fig-hold .rx-badge.alt{left:auto;right:10px;}
+  .rpt-recipe .rfig.photo{border-right:1px solid var(--line);}
+  .rpt-recipe .rfig.wide{flex:none;width:100%;border-right:none;border-bottom:1px solid var(--line);}
+  .rpt-recipe .rfig.wide img{width:100%;height:auto;object-fit:contain;display:block;}
+  .rpt-recipe .rfig.photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .rx-badge{position:absolute;top:10px;left:10px;background:var(--orange);color:#fff;font-size:13px;font-weight:bold;letter-spacing:1px;padding:5px 12px;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.12);}
+  .rx-badge.alt{background:var(--green);left:auto;right:10px;}
+  .rx-body{padding:14px 15px 16px;}
+  .rx-name{font-size:21px;color:var(--green-d);font-weight:bold;letter-spacing:1px;line-height:1.4;}
+  .rx-effect{font-size:16px;color:var(--orange);font-weight:bold;margin-top:4px;line-height:1.6;}
+  .rx-desc{font-size:16px;color:var(--ink);margin-top:6px;line-height:1.8;}
+  .rx-h{font-size:16px;color:var(--green);font-weight:bold;margin:12px 0 6px;padding-left:9px;border-left:3px solid var(--orange);line-height:1.5;}
+  .rx-list{list-style:none;font-size:16px;line-height:1.8;}
+  .rx-list li{position:relative;padding-left:20px;margin-bottom:4px;}
+  .rx-list li::before{content:"●";position:absolute;left:2px;top:0;color:var(--orange);font-size:11px;line-height:1.8;}
+  .rx-steps{counter-reset:s;list-style:none;font-size:16px;line-height:1.8;}
+  .rx-steps li{counter-increment:s;position:relative;padding-left:30px;margin-bottom:6px;}
+  .rx-steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:22px;height:22px;line-height:22px;text-align:center;
+    background:var(--green);color:#fff;font-size:13px;border-radius:50%;font-weight:bold;}
+  .rx-tip{font-size:15px;color:#7a5a3a;background:#FCF6EE;border:1px dashed #E2CBB4;border-radius:9px;padding:9px 11px;line-height:1.75;margin-top:11px;}
+  .rx-tip b{color:var(--orange);}
+  .rx-warn{font-size:14.5px;color:var(--orange);background:#FBF1E8;border:1px solid #EAD3C2;border-radius:9px;padding:9px 11px;line-height:1.7;margin-top:8px;}
+  .rx-alt{display:flex;align-items:center;gap:12px;background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;cursor:pointer;transition:background .15s;}
+  .rx-alt:active{background:var(--sand-d);}
+  .rx-alt .rx-thumb{flex:0 0 74px;width:74px;height:56px;border-radius:8px;overflow:hidden;background:#F6EEE1;border:1px solid var(--line);}
+  .rx-alt .rx-thumb svg{width:100%;height:100%;display:block;}
+  .rx-alt .rx-alt-t{flex:1;min-width:0;}
+  .rx-alt .rx-alt-l{font-size:13px;color:var(--muted);}
+  .rx-alt .rx-alt-n{font-size:16px;color:var(--green-d);font-weight:bold;line-height:1.45;}
+  .rx-alt .rx-alt-g{font-size:13px;color:var(--orange);font-weight:bold;white-space:nowrap;}
+  .rx-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap;}
+  .rx-btn{flex:1 1 0;min-width:0;padding:12px 6px;border:2px solid var(--green);border-radius:10px;background:#fff;color:var(--green);
+    font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit;min-height:46px;}
+  .rx-btn:active{background:var(--sand);}
+  .rx-btn.solid{background:var(--green);color:#fff;}
+  .rx-btn.solid:active{background:var(--green-d);}
+  .rpt-recipe{margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#FBF6EC;}
+  .rpt-recipe .rfig{background:#F6EEE1;border-bottom:1px solid var(--line);}
+  .rpt-recipe .rfig svg{display:block;width:100%;height:auto;}
+  .rpt-recipe .rpt-rx-row{display:flex;align-items:stretch;gap:10px;}
+  .rpt-recipe .rfig{flex:0 0 132px;width:132px;background:#F6EEE1;border-right:1px solid var(--line);}
+  .rpt-recipe .rfig svg{display:block;width:100%;height:auto;}
+  .rpt-recipe .rbody{padding:9px 11px;flex:1;min-width:0;}
+  .rpt-recipe .rbody-wide{border-top:1px dashed var(--line);padding-top:8px;}
+  .rpt-recipe .rname{font-size:13.5px!important;color:var(--green-d);font-weight:bold;line-height:1.5;}
+  .rpt-recipe .reff{font-size:11.5px!important;color:var(--orange);font-weight:bold;margin-top:2px;line-height:1.55;}
+  .rpt-recipe .rline{font-size:11.5px!important;line-height:1.7;color:var(--ink);margin-top:4px;overflow-wrap:anywhere!important;}
+
+  .wrap{position:relative;}
+  .lang-btn{position:absolute;top:12px;right:12px;background:var(--sand-d);color:var(--green-d);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:14px;font-weight:bold;cursor:pointer;font-family:inherit;z-index:5;}
+  .lang-btn:active{background:var(--sand);}
+  @media (max-width:380px){h1{font-size:26px;} .gz{font-size:36px;} .card{padding:18px 13px;} .modal{padding:10px 6px 24px;} .rpt-title{font-size:17px;} .rpt-qr canvas{width:160px;height:160px;} .lang-btn{top:8px;right:8px;padding:5px 11px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="seal" id="ui_seal">东方针灸中医馆</div>
+    <h1 id="ui_title">先天体质辨识</h1>
+    <div class="sub" id="ui_sub">黃帝内經·五运六气 定人身先天禀赋</div>
+    <button id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
+  </header>
+
+  <div class="card">
+    <label id="ui_inputLabel">请选择您的出生日期</label>
+    <div class="row">
+      <select id="y"></select><select id="m"></select><select id="d"></select><select id="h">
+    </div>
+    <!--<div style="font-size:15px;color:var(--muted);margin-top:8px" id="ui_timeTip"></div>-->
+    <input id="nm" class="name-input" type="text" maxlength="20" placeholder="姓名(選填）NAME " />
+    <button class="btn" id="ui_btn" onclick="judge()">辨识我的先天体质</button>
+  </div>
+
+  <div class="card result" id="result">
+    <div class="gz" id="gz"></div>
+    <div class="gz-en" id="gzEn"></div>
+    <div style="text-align:center" id="tags"></div>
+    <div class="label-box" id="labelBox"></div>
+    <div class="sec"><h3 id="ui_sec1">一、五运 · 脏腑禀赋</h3><p id="yunText"></p></div>
+    <div class="sec"><h3 id="ui_sec2">二、六气 · 气化背景</h3><p id="qiText"></p></div>
+    <div class="sec"><h3 id="ui_sec3">三、综合先天体质倾向</h3><p id="sumText"></p><div class="pill" id="sumTags"></div></div>
+    <div class="sec weak"><h3 id="ui_sec4">四、弱项与需注意</h3><div class="weak-box" id="weakBox"></div></div>
+    <div class="sec"><h3 id="ui_sec5">五、日常养护与饮食建议</h3><div class="quote" id="ui_quote"></div><p id="tips"></p><div class="warn" id="ui_warn"></div></div>
+    <div class="sec recipe"><h3 id="ui_sec7">六、图文食疗方（一对一方）</h3><div class="rx-wrap" id="rxBox"></div></div>
+    <div class="sec avoid"><h3 id="ui_sec6">七、宜忌要点（忌口）</h3><div class="weak-box" id="avoidBox"></div></div>
+    <div class="note" id="note"></div>
+    <button class="btn btn-report" id="ui_reportBtn" onclick="openReport()">生成体质报告（可转发）</button>
+  </div>
+
+  <div class="card history" id="historyBox" style="display:none">
+    <h3 id="ui_histTitle">历史辨识记录</h3>
+    <div id="historyList"></div>
+    <button class="clear" id="ui_clear" onclick="clearHistory()">清空记录</button>
+  </div>
+
+  <div class="disclaimer" id="ui_disc"></div>
+  <footer id="ui_footer">— 上工治未病 · 顺天时而养 —</footer>
+  <div class="ver">先天体质辨识 · 版本 v2.1</div>
+</div>
+
+<!-- 报告弹层 -->
+  <div class="modal" id="reportModal">
+  <div class="modal-inner">
+    <div class="rpt-card" id="rptCard"></div>
+    <div class="rpt-actions">
+      <button class="rbtn" id="btnSave" onclick="saveReport()">另存为</button>
+      <button class="rbtn" id="btnCopy" onclick="copyReport()">复制文字</button>
+      <button class="rbtn" id="btnShare" onclick="shareReport()">分享</button>
+      <button class="rbtn ghost" id="btnClose" onclick="closeReport()">关闭</button>
+    </div>
+    <div class="rpt-imgbox" id="rptImgBox"></div>
+    <div class="rpt-hint" id="rptHint"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="rx-photos.js"></script>  <!-- 实拍图 base64 数据（canvas 导出用）；若缺失则自动降级 -->
+<script>
+/* ===== 安全 localStorage（本地 file:// 或隐私模式不会崩）===== */
+const _mem={};
+function lsGet(k){ try{return localStorage.getItem(k);}catch(e){return k in _mem?_mem[k]:null;} }
+function lsSet(k,v){ try{localStorage.setItem(k,v);}catch(e){_mem[k]=v;} }
+function lsDel(k){ try{localStorage.removeItem(k);}catch(e){delete _mem[k];} }
+
+/* ===== 双语静态文案 ===== */
+const UI = {
+  zh:{
+    seal:'东方针灸中医馆', title:'先天体质辨识',
+    sub:'五运六气 · 辨先天禀赋倾向（科普推演）',
+    quote:'「食岁谷以全其真，食间谷以保其精。」<br>——《素问·至真要大论》',
+    warn:'⚠ 药物调养须由执业中医师辨证处方。本工具所陈饮食与调理方向仅作养生参考，不作诊疗依据。',
+    inputLabel:'请选择您的出生日期', btn:'辨识我的先天体质',
+    sec1:'一、五运 · 脏腑禀赋', sec2:'二、六气 · 气化背景',
+    sec3:'三、综合先天禀赋倾向（科普推演）', sec4:'四、弱项与需注意', sec5:'五、日常养护与饮食建议', sec6:'七、宜忌要点（忌口）', sec7:'六、图文食疗方（一对一方）', labelTitle:'先天禀赋标签（科普推演）', inputTime:'请选择出生时辰（仅作记录，先天禀赋以出生年干支为准）',
+    rxMore:'换一张（六气兼调方）', rxBack:'返回主方', rxCopy:'复制此方', rxSave:'存为图片', rxCopied:'食疗方已复制，可发微信给客人',
+    rxMatch:'配 方 依 据', rxIng:'食材（1–2 人份）', rxStep:'做法', rxTip:'食疗要点', rxWarn:'注意', rxYearTitle:'本年加味',
+    note:'提示：本工具所判为「先天禀赋倾向（科普推演）」，并非临床体质诊断或证候判定。五运六气论体质，重在「先天禀赋之偏」，并非定数；后天调养、地域环境、生活习惯皆可纠偏。本工具仅据出生年干支（以立春约2月4日为界）推算先天禀赋倾向，属运气学说一脉，与临床「九种体质」分类、以及医师望闻问切之四诊合参不可等同，仅作养生参考。若生于立春当日（约2月4日）前后1–2天，建议以当年实际交节时刻复核，结果可能相反。',
+    histTitle:'历史辨识记录', clear:'清空记录', reportBtn:'生成体质报告（可转发）',
+    disc:'本工具依据中医「五运六气」，推算先天禀赋倾向（科普推演，非体质诊断），<br>上述仅供养生参考与科普使用，<b>不构成任何疾病诊断或医疗建议</b>，非最終临床辨证。<br>如有身体不适，请至东方针灸中医馆或正规医疗机构就诊。在公共/共享设备上使用后，请点「清空记录」保护隐私。',
+    footer:'— 上工治未病 · 顺天时而养 —',
+    rptTitle:'先天体质报告', rptSub:'五运六气 · 先天禀赋辨识',
+    rConcl:'一、禀赋倾向结论', rWeak:'二、弱项与需注意', rCare:'三、饮食与调理建议',
+    rAvoid:'五、宜忌 · 忌口',
+    rContact:'六、到舘咨询 / 预约调理',
+    rLabel:'禀赋标签',
+    rDisc:'※ 本报告依据中医「五运六气」推算先天禀赋倾向，仅供养生参考，不作诊疗依据。',
+    rContactNote:'到舘咨询 / 预约电话：416 800 3978（本工具仅供养生科普，不提供在线开方；调理须经执业中医师面诊辨证）',
+    btnSave:'另存为', btnCopy:'复制文字', btnShare:'分享', btnClose:'关闭',
+    toastCopy:'已复制，可粘贴到微信发给客人', toastNoShare:'当前环境不支持系统分享，已为您复制文字'
+  },
+  en:{
+    seal:'Oriental Ensure Acupuncture Clinic', title:'Inborn Constitution Assessment',
+    sub:'Five Movements & Six Qi · inborn endowment by birth-year stem-branch',
+    quote:'"Eat the grain of the year to preserve the true, eat the interstitial grain to protect the essence."<br>— Suwen · Zhi Zhen Yao Da Lun',
+    warn:'⚠ Herbal regulation must be prescribed by a licensed TCM practitioner. The dietary and lifestyle guidance here is for wellness reference only, not a basis for diagnosis or treatment.',
+    inputLabel:'Select your date of birth', btn:'Assess my inborn constitution',
+    sec1:'I. Five Movements · Organ endowment', sec2:'II. Six Qi · Qi-transformation background',
+    sec3:'III. Integrated inborn endowment tendency (science popularization)', sec4:'IV. Weak links & cautions', sec5:'V. Daily care & dietary advice', sec6:'VII. Do\'s & Don\'ts (foods to avoid)', sec7:'VI. Illustrated food-therapy recipe', labelTitle:'Inborn endowment label (science popularization)', inputTime:'Select your birth hour (recorded only; assessment uses the birth-year stem-branch)',
+    rxMore:'Another recipe (Six-Qi harmonizing)', rxBack:'Back to main recipe', rxCopy:'Copy recipe', rxSave:'Save as image', rxCopied:'Recipe copied — paste to WeChat for your client',
+    rxMatch:'MATCHED TO', rxIng:'Ingredients (serves 1–2)', rxStep:'Method', rxTip:'Key points', rxWarn:'Caution', rxYearTitle:'This year\'s addition',
+    note:'Note: the result here is an "inborn endowment tendency (science popularization inference)," not a clinical constitution diagnosis or syndrome judgment. Assessing constitution via Five Movements & Six Qi emphasizes the bias of inborn endowment, not a fixed fate; postnatal care, environment and habits can correct it. This tool infers only the inborn endowment tendency from the birth-year stem-branch (boundary ~Feb 4, Start-of-Spring), belongs to the "Yunqi" lineage, and must not be equated with the clinical "Nine Constitutions" classification or a practitioner\'s four examinations. For reference only. If born 1–2 days around Start-of-Spring (~Feb 4), verify against that year\'s actual solar-term time, as the result may flip.',
+    histTitle:'Assessment history', clear:'Clear records', reportBtn:'Generate constitution report (shareable)',
+    disc:'This tool infers inborn endowment tendency from the birth-year stem-branch per TCM "Five Movements & Six Qi" (science popularization, not a constitution diagnosis). The stem-branch year follows Start-of-Spring (~Feb 4 Gregorian); those born 1–2 days around the boundary may see slight variation. For wellness reference and science popularization only, <b>not any disease diagnosis or medical advice, and no online prescription</b>, and not equivalent to clinical differentiation. If unwell, please visit DongFang Acupuncture & TCM Clinic or a regular medical institution. On a public/shared device, tap "Clear records" afterward to protect privacy.',
+    footer:'— Treat disease before it arises · live in accord with heaven\'s timing —',
+    rptTitle:'Inborn Constitution Report', rptSub:'Five Movements & Six Qi · inborn endowment',
+    rConcl:'I. Endowment conclusion', rWeak:'II. Weak links & cautions', rCare:'III. Diet & care advice',
+    rAvoid:'V. Do\'s & Don\'ts · foods to avoid',
+    rContact:'VI. In-clinic consultation / appointment',
+    rLabel:'Endowment label',
+    rDisc:'※ This report infers inborn endowment tendency per TCM "Five Movements & Six Qi," for wellness reference only, not a basis for diagnosis or treatment.',
+    rContactNote:'In-clinic consultation / appointment: 416 800 3978 (this tool does not prescribe online; care requires an in-person practitioner consultation)',
+    btnSave:'Save', btnCopy:'Copy', btnShare:'Share', btnClose:'Close',
+    toastCopy:'Copied — paste to WeChat for your client', toastNoShare:'System share unavailable; text copied instead'
+  }
+};
+
+/* ===== 五运（天干）===== */
+const YUN = {
+  '甲':{e:{zh:'土',en:'Earth'},lv:{zh:'太过',en:'Excess'},
+    t:{zh:'土运太过之年。湿土之气偏盛，脾土壅滞。先天脾运偏旺而易生痰湿，_body_受抑。',
+       en:'Earth Movement in Excess. Damp-earth qi is predominant; the Spleen-Earth is congested. The inborn Spleen transformation tends to be strong and prone to phlegm-damp, while _body_ is suppressed.'},
+    s:{zh:'体形偏丰、身重困倦、头面易出油、消化偏滞、易生湿疹与大便黏腻。',
+       en:'Fuller build, heaviness and fatigue, oily face, sluggish digestion, prone to eczema and sticky stools.'},
+    tips:{zh:'健脾祛湿为要：少甜腻生冷，常食薏苡仁、茯苓、山药、赤小豆；适度运动出汗，避免久坐久卧。可常按揉足三里、阴陵泉。',
+       en:'Strengthen Spleen and drain damp: reduce sweet/cold/raw foods; eat coix seed, poria, yam, red bean; exercise to sweat; avoid prolonged sitting. Massage Zusanli (ST36), Yinlingquan (SP9).'}},
+  '己':{e:{zh:'土',en:'Earth'},lv:{zh:'不及',en:'Deficiency'},
+    t:{zh:'土运不及之年。脾气本虚，风木之气乘而克之。先天脾土偏弱，_body_易为弱脏。',
+       en:'Earth Movement in Deficiency. The Spleen-qi is inherently weak, and wind-wood encroaches upon it. The inborn Spleen-Earth is weak, and _body_ becomes the vulnerable organ.'},
+    s:{zh:'消化力偏弱、食少易胀、大便易溏、四肢乏力、面色偏黄。',
+       en:'Weak digestion, poor appetite with bloating, loose stools, limb fatigue, sallow complexion.'},
+    tips:{zh:'健脾益气为主：饮食规律、温软易消化，常食小米、山药、莲子、红枣；忌暴饮暴食与生冷瓜果。可常按揉足三里、中脘。',
+       en:'Fortify Spleen and boost qi: regular, warm, soft, easily digestible meals; millet, yam, lotus seed, red date; avoid overeating and cold fruits. Massage Zusanli (ST36), Zhongwan (CV12).'}},
+  '丙':{e:{zh:'水',en:'Water'},lv:{zh:'太过',en:'Excess'},
+    t:{zh:'水运太过之年。寒气流行，肾水偏亢，_body_受抑。先天肾阳易为寒邪所困。',
+       en:'Water Movement in Excess. Cold qi prevails; Kidney-Water is hyperactive, and _body_ is suppressed. The inborn Kidney-Yang is easily bound by cold.'},
+    s:{zh:'畏寒肢冷、手足不温、面色偏暗、易感寒、易水肿或腰膝酸重。',
+       en:'Cold aversion, cold limbs, dull complexion, prone to cold, edema or sore heavy lower back and knees.'},
+    tips:{zh:'温阳散寒为要：避寒就温，常食黑豆、黑芝麻、羊肉（适量）、桂圆；可温灸关元、命门（须由专业中医师操作）。冬日尤当护腰足。',
+       en:'Warm Yang and disperse cold: keep warm, eat black soybean, black sesame, mutton (moderate), longan; moxa Guanyuan (CV4), Mingmen (GV4). Protect waist/feet in winter.'}},
+  '辛':{e:{zh:'水',en:'Water'},lv:{zh:'不及',en:'Deficiency'},
+    t:{zh:'水运不及之年。肾水本虚，湿土之气乘之。先天肾精偏弱，_body_易为弱脏。',
+       en:'Water Movement in Deficiency. The Kidney-Water is inherently weak, and damp-earth encroaches. The inborn Kidney essence is weak, and _body_ becomes the vulnerable organ.'},
+    s:{zh:'精力不足、腰膝酸软、健忘耳鸣、易疲劳、不耐长久劳作。',
+       en:'Low energy, sore weak lower back and knees, poor memory/tinnitus, easily fatigued, low endurance.'},
+    tips:{zh:'补肾填精为主：黑色食物（黑豆、桑葚、核桃）、适度温补、节欲保精；避免熬夜与过度耗神。可按揉太溪、涌泉。',
+       en:'Tonify Kidney and essence: black foods (black bean, mulberry, walnut), moderate warm supplementation, conserve essence; avoid staying up late. Massage Taixi (KI3), Yongquan (KI1).'}},
+  '戊':{e:{zh:'火',en:'Fire'},lv:{zh:'太过',en:'Excess'},
+    t:{zh:'火运太过之年。炎暑流行，心火偏亢，_body_受抑。先天心火易旺而上炎。',
+       en:'Fire Movement in Excess. Scorching heat prevails; Heart-Fire is hyperactive, and _body_ is suppressed. The inborn Heart-Fire tends to flare upward.'},
+    s:{zh:'面红唇干、易心烦失眠、口疮、急躁、上焦易热。',
+       en:'Red face, dry lips, easy irritability/insomnia, mouth ulcers, impatience, upper-body heat.'},
+    tips:{zh:'清心降火为要：忌辛辣酒燥，常食苦味（苦瓜、莲子心）、绿色蔬菜；保证午休、静心少怒。可按揉内关、劳宫。',
+       en:'Clear Heart and descend fire: avoid acrid/spicy/alcohol; eat bitter foods (bitter melon, lotus plumule), greens; ensure midday rest, calm mind. Massage Neiguan (PC6), Laogong (PC8).'}},
+  '癸':{e:{zh:'火',en:'Fire'},lv:{zh:'不及',en:'Deficiency'},
+    t:{zh:'火运不及之年。心气本虚，寒水之气乘之。先天心阳偏弱，_body_易为弱脏。',
+       en:'Fire Movement in Deficiency. The Heart-qi is inherently weak, and cold-water encroaches. The inborn Heart-Yang is weak, and _body_ becomes the vulnerable organ.'},
+    s:{zh:'畏寒喜暖、心悸气短、精神易不振、手足凉、面色㿠白。',
+       en:'Cold preference, palpitations, short breath, low spirit, cold limbs, pale lustreless complexion.'},
+    tips:{zh:'温养心阳为主：避寒、适度温性食物（桂圆、红枣、肉桂少量）；规律作息、适度舒展运动以通阳气。可按揉内关、膻中。',
+       en:'Warm and nourish Heart-Yang: avoid cold; moderately warm foods (longan, red date, little cinnamon); regular routine, gentle stretching. Massage Neiguan (PC6), Danzhong (CV17).'}},
+  '庚':{e:{zh:'金',en:'Metal'},lv:{zh:'太过',en:'Excess'},
+    t:{zh:'金运太过之年。燥气流行，肺金偏亢，_body_受抑。先天肺燥而易伤肝木。',
+       en:'Metal Movement in Excess. Dryness qi prevails; Lung-Metal is hyperactive, and _body_ is suppressed. The inborn Lung tends to dryness and injures Liver-Wood.'},
+    s:{zh:'皮肤毛发偏燥、易干咳少痰、口鼻干、大便易结、性急易躁。',
+       en:'Dry skin/hair, easy dry cough with little phlegm, dry nose/mouth, constipation, irritability.'},
+    tips:{zh:'润肺清燥为要：多饮水，常食白色润燥之品（梨、百合、银耳、蜂蜜）；忌辛辣刺激与过燥环境。可按揉太渊、鱼际。',
+       en:'Moisten Lung and clear dryness: drink more, eat white moistening foods (pear, lily bulb, tremella, honey); avoid acrid/spicy. Massage Taiyuan (LU9), Yuji (LU10).'}},
+  '乙':{e:{zh:'金',en:'Metal'},lv:{zh:'不及',en:'Deficiency'},
+    t:{zh:'金运不及之年。肺气本虚，心火之气乘之。先天肺卫偏弱，_body_易为弱脏。',
+       en:'Metal Movement in Deficiency. The Lung-qi is inherently weak, and Heart-fire encroaches. The inborn Lung defense is weak, and _body_ becomes the vulnerable organ.'},
+    s:{zh:'易感冒、气短声低、皮毛不固、遇风冷易咳、汗出偏多。',
+       en:'Prone to colds, low weak voice, insecure skin/hair, cough with wind-cold, easy sweating.'},
+    tips:{zh:'补肺固表为主：避风寒、常食白色温润食物（山药、莲子、杏仁）；适度户外以强卫气。可按揉肺俞、太渊。',
+       en:'Tonify Lung and secure the exterior: avoid wind-cold; eat warm moist white foods (yam, lotus seed, almond); moderate outdoors. Massage Feishu (BL13), Taiyuan (LU9).'}},
+  '壬':{e:{zh:'木',en:'Wood'},lv:{zh:'太过',en:'Excess'},
+    t:{zh:'木运太过之年。风气流行，肝木偏亢，_body_受抑。先天肝气易旺而乘脾土。',
+       en:'Wood Movement in Excess. Wind qi prevails; Liver-Wood is hyperactive, and _body_ is suppressed. The inborn Liver-qi tends to be exuberant and encroach on Spleen-Earth.'},
+    s:{zh:'情绪易波动、性急、胁肋易胀、目干、眠浅、脾胃易为所累。',
+       en:'Mood swings, impatience, hypochondriac distension, dry eyes, light sleep, Spleen-Stomach easily burdened.'},
+    tips:{zh:'舒肝理气、兼固脾胃为要：忌怒、少酸多甘以缓肝；因肝木易克脾土，宜常食黄色健脾食物——南瓜、小米、山药、枣仁、茯苓；忌寒凉生冷。可常食菠菜、芹菜、玫瑰花代茶饮；早睡养肝。可按揉太冲、期门、足三里。',
+       en:'Soothe Liver and also secure Spleen: avoid anger, less sour / more sweet; because Liver-Wood harms Spleen-Earth, regularly eat yellow spleen-strengthening foods — pumpkin, millet, yam, jujube seed, poria; avoid cold/raw. Eat spinach, celery, rose tea; early sleep. Massage Taichong (LR3), Qimen (LR14), Zusanli (ST36).'}},
+  '丁':{e:{zh:'木',en:'Wood'},lv:{zh:'不及',en:'Deficiency'},
+    t:{zh:'木运不及之年。肝血本虚，燥金之气乘之。先天肝血偏弱，_body_易为弱脏。',
+       en:'Wood Movement in Deficiency. The Liver-blood is inherently weak, and dry-metal encroaches. The inborn Liver-blood is weak, and _body_ becomes the vulnerable organ.'},
+    s:{zh:'肝血不足、易疲乏力、胆怯易惊、爪甲不荣、目涩、不耐劳。',
+       en:'Liver-blood deficiency, fatigue, timidity, brittle nails, dry eyes, low endurance.'},
+    tips:{zh:'养血柔肝为主：避风、规律作息、常食猪肝（适量）、黑芝麻、枸杞、红枣；少郁少怒。可按揉三阴交、太冲。',
+       en:'Nourish blood and soften Liver: avoid wind, regular routine, eat liver (moderate), black sesame, goji, red date; less worry/anger. Massage Sanyinjiao (SP6), Taichong (LR3).'}}
+};
+const WEAK = {'己':{zh:'脾',en:'Spleen'},'辛':{zh:'肾',en:'Kidney'},'癸':{zh:'心',en:'Heart'},'乙':{zh:'肺',en:'Lung'},'丁':{zh:'肝',en:'Liver'}};
+const SUPP = {'甲':{zh:'肾',en:'Kidney'},'丙':{zh:'心',en:'Heart'},'戊':{zh:'肺',en:'Lung'},'庚':{zh:'肝',en:'Liver'},'壬':{zh:'脾',en:'Spleen'}};
+
+/* ===== 六气（地支）===== */
+const QI = {
+  '子':{stKey:'shaoyin',zqKey:'yangming',d:{zh:'君火司天，天时偏热，上焦与心系易热。',en:'Sovereign Fire supervising heaven; tends toward heat — the upper burner and heart system easily overheat.'}},
+  '午':{stKey:'shaoyin',zqKey:'yangming',d:{zh:'君火司天，天时偏热，上焦与心系易热。',en:'Sovereign Fire supervising heaven; tends toward heat — the upper burner and heart system easily overheat.'}},
+  '丑':{stKey:'taiyin',zqKey:'taiyang',d:{zh:'湿土司天，天时偏湿，脾土易为湿困。',en:'Damp-Earth supervising heaven; tends toward damp — the Spleen-Earth is easily bogged by damp.'}},
+  '未':{stKey:'taiyin',zqKey:'taiyang',d:{zh:'湿土司天，天时偏湿，脾土易为湿困。',en:'Damp-Earth supervising heaven; tends toward damp — the Spleen-Earth is easily bogged by damp.'}},
+  '寅':{stKey:'shaoyang',zqKey:'jueyin',d:{zh:'相火司天，天时偏火，易生火热之象。',en:'Ministerial Fire supervising heaven; tends toward fire — heat signs easily arise.'}},
+  '申':{stKey:'shaoyang',zqKey:'jueyin',d:{zh:'相火司天，天时偏火，易生火热之象。',en:'Ministerial Fire supervising heaven; tends toward fire — heat signs easily arise.'}},
+  '卯':{stKey:'yangming',zqKey:'shaoyin',d:{zh:'燥金司天，天时偏燥，肺与皮毛易燥。',en:'Dryness-Metal supervising heaven; tends toward dryness — Lung and skin/hair easily dry.'}},
+  '酉':{stKey:'yangming',zqKey:'shaoyin',d:{zh:'燥金司天，天时偏燥，肺与皮毛易燥。',en:'Dryness-Metal supervising heaven; tends toward dryness — Lung and skin/hair easily dry.'}},
+  '辰':{stKey:'taiyang',zqKey:'taiyin',d:{zh:'寒水司天，天时偏寒，肾与下焦易寒。',en:'Cold-Water supervising heaven; tends toward cold — Kidney and lower burner easily chill.'}},
+  '戌':{stKey:'taiyang',zqKey:'taiyin',d:{zh:'寒水司天，天时偏寒，肾与下焦易寒。',en:'Cold-Water supervising heaven; tends toward cold — Kidney and lower burner easily chill.'}},
+  '巳':{stKey:'jueyin',zqKey:'shaoyang',d:{zh:'风木司天，天时偏风，肝与筋目易动。',en:'Wind-Wood supervising heaven; tends toward wind — Liver, tendons and eyes easily stir.'}},
+  '亥':{stKey:'jueyin',zqKey:'shaoyang',d:{zh:'风木司天，天时偏风，肝与筋目易动。',en:'Wind-Wood supervising heaven; tends toward wind — Liver, tendons and eyes easily stir.'}}
+};
+const SI_NAME = {
+  jueyin:{zh:'厥阴风木',en:'Jueyin Wind-Wood'}, shaoyin:{zh:'少阴君火',en:'Shaoyin Sovereign Fire'},
+  taiyin:{zh:'太阴湿土',en:'Taiyin Damp-Earth'}, shaoyang:{zh:'少阳相火',en:'Shaoyang Ministerial Fire'},
+  yangming:{zh:'阳明燥金',en:'Yangming Dryness-Metal'}, taiyang:{zh:'太阳寒水',en:'Taiyang Cold-Water'}
+};
+const SI_TIAN = {
+  jueyin:{jing:{zh:'风淫所胜，平以辛凉，佐以苦甘，以甘缓之，以酸泻之',en:'When wind prevails as excess in the heaven, counterbalance with pungent-cool, assist with bitter-sweet, soften with sweet, drain with sour'},
+    wei:{zh:'辛凉',en:'Pungent-Cool'},food:{zh:'薄荷、菊花、桑叶、芹菜',en:'Mint, Chrysanthemum, Mulberry leaf, Celery'},
+    yao:{zh:'宜辛凉疏散，薄荷、桑叶之属；汤剂可参辛凉解表类（须医师处方）',en:'Favor pungent-cool dispersing herbs (Mint, Mulberry leaf); decoctions may reference pungent-cool release-exterior formulas (by prescription).'}},
+  shaoyin:{jing:{zh:'热淫所胜，平以咸寒，佐以苦甘，以酸收之',en:'When heat prevails as excess in the heaven, counterbalance with salty-cold, assist with bitter-sweet, astringe with sour'},
+    wei:{zh:'咸寒',en:'Salty-Cold'},food:{zh:'海带、紫菜、黑豆、梨、莲藕',en:'Kelp, Laver, Black soybean, Pear, Lotus root'},
+    yao:{zh:'宜咸寒清热生津，海带、黑豆之属；汤剂可参咸寒泻火类',en:'Favor salty-cold to clear heat and generate fluid (Kelp, Black soybean); decoctions may reference salty-cold fire-draining formulas.'}},
+  taiyin:{jing:{zh:'湿淫所胜，平以苦热，佐以酸辛，以苦燥之，以淡泄之',en:'When dampness prevails as excess in the heaven, counterbalance with bitter-warm, assist with sour-pungent, dry with bitter, drain with bland'},
+    wei:{zh:'苦温',en:'Bitter-Warm'},food:{zh:'陈皮、茯苓、薏苡仁、砂仁',en:'Aged tangerine peel, Poria, Coix seed, Amomum'},
+    yao:{zh:'宜苦温燥湿，陈皮、茯苓之属；汤剂可参苦温化湿类',en:'Favor bitter-warm to dry damp (Poria, Aged tangerine peel); decoctions may reference bitter-warm damp-transforming formulas.'}},
+  shaoyang:{jing:{zh:'火淫所胜，平以酸冷，佐以苦甘，以酸收之，以苦发之，以酸复之',en:'When fire prevails as excess in the heaven, counterbalance with sour-cool, assist with bitter-sweet, astringe with sour, disperse with bitter, restore with sour'},
+    wei:{zh:'酸冷',en:'Sour-Cool'},food:{zh:'乌梅、番茄、梨、绿茶',en:'Smoked plum, Tomato, Pear, Green tea'},
+    yao:{zh:'宜酸冷敛火，乌梅、绿茶之属；汤剂可参酸苦泻火类',en:'Favor sour-cool to contain fire (Smoked plum, Green tea); decoctions may reference sour-bitter fire-draining formulas.'}},
+  yangming:{jing:{zh:'燥淫所胜，平以苦温，佐以酸辛，以苦下之',en:'When dryness prevails as excess in the heaven, counterbalance with bitter-warm, assist with sour-pungent, purge with bitter'},
+    wei:{zh:'苦温',en:'Bitter-Warm'},food:{zh:'杏仁、陈皮、百合、梨（佐姜）',en:'Almond, Aged tangerine peel, Lily bulb, Pear (with ginger)'},
+    yao:{zh:'宜苦温润燥，杏仁、百合之属；汤剂可参温润下气类',en:'Favor bitter-warm to moisten dryness (Almond, Lily bulb); decoctions may reference warm-moistening descending formulas.'}},
+  taiyang:{jing:{zh:'寒淫所胜，平以辛热，佐以甘苦，以咸泻之',en:'When cold prevails as excess in the heaven, counterbalance with pungent-warm, assist with sweet-bitter, drain with salty'},
+    wei:{zh:'辛热',en:'Pungent-Warm'},food:{zh:'干姜、肉桂、羊肉（适量）、花椒',en:'Dried ginger, Cinnamon, Mutton (moderate), Sichuan pepper'},
+    yao:{zh:'宜辛热散寒，干姜、肉桂之属；汤剂可参辛热温阳类',en:'Favor pungent-warm to disperse cold (Dried ginger, Cinnamon); decoctions may reference pungent-warm Yang-warming formulas.'}}
+};
+const ZAI_QUAN = {
+  jueyin:{jing:{zh:'风淫于内，治以辛凉，佐以苦甘，以甘缓之，以辛散之',en:'When wind prevails within, treat with pungent-cool, assist with bitter-sweet, soften with sweet, disperse with pungent'},
+    wei:{zh:'辛凉',en:'Pungent-Cool'},food:{zh:'薄荷、菊花、芹菜',en:'Mint, Chrysanthemum, Celery'},
+    yao:{zh:'辛凉疏风，与司天同',en:'Pungent-cool to dispel wind, same as Si-Tian.'}},
+  shaoyin:{jing:{zh:'热淫于内，治以咸寒，佐以甘苦，以酸收之，以苦发之',en:'When heat prevails within, treat with salty-cold, assist with sweet-bitter, astringe with sour, disperse with bitter'},
+    wei:{zh:'咸寒',en:'Salty-Cold'},food:{zh:'海带、黑豆、梨',en:'Kelp, Black soybean, Pear'},
+    yao:{zh:'咸寒清里热',en:'Salty-cold to clear internal heat.'}},
+  taiyin:{jing:{zh:'湿淫于内，治以苦热，佐以酸淡，以苦燥之，以淡泄之',en:'When dampness prevails within, treat with bitter-warm, assist with sour-bland, dry with bitter, drain with bland'},
+    wei:{zh:'苦温',en:'Bitter-Warm'},food:{zh:'茯苓、薏苡仁、陈皮',en:'Poria, Coix seed, Aged tangerine peel'},
+    yao:{zh:'苦温化里湿',en:'Bitter-warm to transform internal damp.'}},
+  shaoyang:{jing:{zh:'火淫于内，治以咸冷，佐以苦辛，以酸收之，以苦发之',en:'When fire prevails within, treat with salty-cool, assist with bitter-pungent, astringe with sour, disperse with bitter'},
+    wei:{zh:'咸冷',en:'Sour-Cool'},food:{zh:'乌梅、绿茶、梨',en:'Smoked plum, Green tea, Pear'},
+    yao:{zh:'咸冷泻火',en:'Salty-cool to drain fire.'}},
+  yangming:{jing:{zh:'燥淫于内，治以苦温，佐以甘辛，以苦下之',en:'When dryness prevails within, treat with bitter-warm, assist with sweet-pungent, purge with bitter'},
+    wei:{zh:'苦温',en:'Bitter-Warm'},food:{zh:'杏仁、桃仁、百合',en:'Almond, Peach kernel, Lily bulb'},
+    yao:{zh:'苦温润下',en:'Bitter-warm to moisten and descend.'}},
+  taiyang:{jing:{zh:'寒淫于内，治以甘热，佐以苦辛，以咸泻之，以辛润之，以苦坚之',en:'When cold prevails within, treat with sweet-warm, assist with bitter-pungent, drain with salty, moisten with pungent, consolidate with bitter'},
+    wei:{zh:'甘热',en:'Sweet-Warm'},food:{zh:'干姜、羊肉、桂圆',en:'Dried ginger, Mutton, Longan'},
+    yao:{zh:'甘热温里',en:'Sweet-warm to warm the interior.'}}
+};
+/* YUN_GU（五谷五果五畜·五行归属）当前未参与计算，保留为参考资料 */
+
+/* ===== 图文食疗方：以出生年「天干（五运主脏）」为主方，以「地支（六气偏向）」为兼调方 ===== */
+/* 实拍图：与 HTML 同目录的 jpg 文件（相对路径引用，避免内嵌 base64 撑大文件） */
+const PHOTO_LI = "rx-li.jpg";
+const PHOTO_DANGGUI = "rx-danggui.jpg";
+const PHOTO_CHIXIAODOU = "rx-chixiaodou.jpg";
+const PHOTO_FULING = "rx-fuling.jpg";
+const PHOTO_HEIZHI = "rx-heizhi.jpg";
+const PHOTO_SANGYE = "rx-sangye.jpg";
+const PHOTO_LIANZI = "rx-lianzi.jpg";
+const PHOTO_GUIYUAN = "rx-guiyuan.jpg";
+const PHOTO_MEIGUI = "rx-meigui.jpg";
+const PHOTO_HUANGQI = "rx-huangqi.jpg";
+const PHOTO_Q_SHENGJIANG = "rx-shengjiang.jpg";
+const PHOTO_Q_TAOREN = "rx-taoren.jpg";
+const PHOTO_Q_WUMEI = "rx-wumei.jpg";
+const PHOTO_Q_FULING = "rx-fuling-qi.jpg";
+const PHOTO_Q_HEIZHI = "rx-heizhi-qi.jpg";
+const PHOTO_Q_JUANCAI = "rx-juancai.jpg";
+
+const RECIPE_ILL = {
+  /* 雪梨 / 银耳 / 百合 —— 润肺生津 */
+  li:{
+    bg:'#F5F1E2',
+    s:`<g>
+      <g transform="translate(64 58)">
+        <path d="M30 0c-16 0-27 12-27 28 0 18 12 34 27 34s27-16 27-34C57 12 46 0 30 0z" fill="#E8C97E" stroke="#BC9448" stroke-width="2.6"/>
+        <path d="M30 0c-4-10 2-16 8-18 2 8-2 14-8 18z" fill="#7EA35F" stroke="#5F8149" stroke-width="2"/>
+        <path d="M12 22c8-6 20-8 30-4" stroke="#C79C4E" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".65"/>
+        <g fill="#C79C4E" opacity=".55"><circle cx="22" cy="40" r="1.8"/><circle cx="38" cy="34" r="1.6"/><circle cx="30" cy="50" r="1.4"/></g>
+      </g>
+      <g transform="translate(158 70) rotate(-8)">
+        <ellipse cx="34" cy="46" rx="34" ry="27" fill="#F7F1E1" stroke="#CBB894" stroke-width="2.4"/>
+        <ellipse cx="34" cy="46" rx="34" ry="27" fill="none" stroke="#E4D6B6" stroke-width="8" opacity=".7"/>
+        <path d="M14 38c8-9 20-13 30-11" stroke="#E4D6B6" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <path d="M18 58c10-6 22-6 32 0" stroke="#E4D6B6" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(206 128) rotate(12)">
+        <path d="M20 0c10 4 14 14 13 24-2 12-8 19-13 23-5-4-11-11-13-23C6 14 10 4 20 0z" fill="#F8F0DC" stroke="#CBB894" stroke-width="2.2"/>
+        <path d="M20 8v30" stroke="#DDCBA6" stroke-width="1.7" opacity=".7"/>
+      </g>
+      <g transform="translate(56 168) rotate(-10)">
+        <path d="M18 0c9 4 13 13 12 22-2 11-7 17-12 21-5-4-10-10-12-21C5 13 9 4 18 0z" fill="#F8F0DC" stroke="#CBB894" stroke-width="2"/>
+      </g>
+    </g>
+    <g opacity=".8"><ellipse cx="140" cy="214" rx="60" ry="8" fill="#E3D2B2" opacity=".5"/></g>`
+  },
+  /* 山药 / 黄芪 / 鸡汤 —— 补肺固表 */
+  chicken:{
+    bg:'#F6EFDD',
+    s:`<g>
+      <g transform="translate(56 64) rotate(-8)">
+        <path d="M18 40c-8 6-10 18-4 26 6 8 20 10 30 4 10-6 12-20 6-28-7-9-22-9-32-2z" fill="#D9A96E" stroke="#A8763F" stroke-width="2.6"/>
+        <path d="M52 44c8-2 16 0 20 6" stroke="#A8763F" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M26 58c8-4 18-2 24 4" stroke="#B8834B" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/>
+      </g>
+      <g transform="translate(136 108) rotate(10)">
+        <path d="M16 34c-7 5-9 16-3 23 5 7 17 9 26 3 9-6 10-18 5-25-6-8-20-8-28-1z" fill="#D9A96E" stroke="#A8763F" stroke-width="2.4"/>
+      </g>
+      <g transform="translate(60 148) rotate(12)">
+        <path d="M14 30c-6 5-8 14-3 20 5 6 15 8 23 3 8-5 9-16 4-22-5-7-18-7-24-1z" fill="#E2B57C" stroke="#A8763F" stroke-width="2.2"/>
+      </g>
+      <g transform="translate(196 150)">
+        <path d="M18 0c18 6 26 26 22 44-3 16-11 26-22 30-11-4-19-14-22-30-4-18 4-38 22-44z" fill="#F1E4C8" stroke="#C6AC80" stroke-width="2.6"/>
+        <path d="M18 10v58" stroke="#D9C39A" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18 24l12-4M18 24l-12-4M18 40l13-4M18 40l-13-4M18 56l11-4M18 56l-11-4" stroke="#D9C39A" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M18 0c0-8 3-13 8-16" stroke="#8FA97F" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24-14c6-4 13-3 16 1-4 5-11 5-16-1z" fill="#A8BD94"/>
+      </g>
+      <g fill="#D9B45E" opacity=".9">
+        <circle cx="112" cy="70" r="4.4"/><circle cx="126" cy="82" r="4"/><circle cx="100" cy="84" r="3.8"/>
+      </g>
+    </g>
+    <g opacity=".8"><ellipse cx="140" cy="218" rx="62" ry="8" fill="#E3D2B2" opacity=".5"/></g>`
+  },
+  /* 山药 / 薏米 / 赤小豆 —— 健脾祛湿方 */
+  shanyao:{
+    bg:'#F6EEDD',
+    s:`<g fill="#8FA97F"><path d="M52 96c-8-12-22-16-30-13 3 12 16 18 30 13z"/><path d="M232 84c10-8 22-8 27-3-4 9-16 11-27 3z" opacity=".8"/></g>
+    <g transform="rotate(-10 108 122)">
+      <path d="M108 60c18 6 26 26 22 44-3 16-11 26-22 30-11-4-19-14-22-30-4-18 4-38 22-44z" fill="#F3E7CE" stroke="#C6AC80" stroke-width="2.6"/>
+      <path d="M108 70v58" stroke="#D9C39A" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M108 84l12-4M108 84l-12-4M108 100l13-4M108 100l-13-4M108 116l11-4M108 116l-11-4" stroke="#D9C39A" stroke-width="1.8" stroke-linecap="round"/>
+      <g fill="#C6AC80" opacity=".7"><circle cx="99" cy="90" r="1.5"/><circle cx="116" cy="106" r="1.4"/><circle cx="102" cy="120" r="1.3"/></g>
+      <path d="M108 60c0-8 3-13 8-16" stroke="#8FA97F" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M114 46c6-4 13-3 16 1-4 5-11 5-16-1z" fill="#A8BD94"/>
+    </g>
+    <g fill="#8C6A46" opacity=".85">
+      <circle cx="184" cy="152" r="5.4"/><circle cx="200" cy="164" r="4.8"/><circle cx="172" cy="168" r="4.6"/><circle cx="210" cy="146" r="4.4"/>
+    </g>
+    <g fill="#8C6A46" opacity=".5">
+      <circle cx="190" cy="178" r="3.6"/><circle cx="216" cy="168" r="3.4"/><circle cx="164" cy="156" r="3.4"/>
+    </g>
+    <g transform="rotate(14 60 164)">
+      <ellipse cx="60" cy="164" rx="14" ry="21" fill="#EFE1C4" stroke="#C6AC80" stroke-width="2.2"/>
+      <path d="M52 158c4-3 10-3 14 0M51 170c4-2 11-2 15 0" stroke="#D9C39A" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(-8 236 158)">
+      <ellipse cx="236" cy="158" rx="13" ry="20" fill="#EFE1C4" stroke="#C6AC80" stroke-width="2.2"/>
+      <path d="M229 153c4-3 9-3 13 0M228 165c4-2 10-2 14 0" stroke="#D9C39A" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g opacity=".8"><ellipse cx="140" cy="212" rx="62" ry="9" fill="#E3D2B2" opacity=".55"/></g>`
+  },
+  /* 茯苓 / 小米 / 山药 —— 健脾益气 */
+  fuling:{
+    bg:'#F7EFDD',
+    s:`<g fill="#E7D9BC">
+      <ellipse cx="104" cy="104" rx="30" ry="24" fill="#F5EBD6" stroke="#C6AC80" stroke-width="2.6"/>
+      <ellipse cx="104" cy="104" rx="30" ry="24" fill="none" stroke="#E0D0AE" stroke-width="7" opacity=".6"/>
+      <path d="M88 96c6-8 16-12 24-10" stroke="#E0D0AE" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g fill="#CBB894" opacity=".8"><circle cx="94" cy="112" r="1.8"/><circle cx="112" cy="104" r="1.6"/><circle cx="102" cy="118" r="1.5"/></g>
+    </g>
+    <g transform="rotate(8 164 132)">
+      <ellipse cx="164" cy="132" rx="26" ry="21" fill="#F7EEDA" stroke="#C6AC80" stroke-width="2.4"/>
+      <path d="M150 124c5-7 14-10 21-8" stroke="#E0D0AE" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <circle cx="170" cy="138" r="1.7" fill="#CBB894"/>
+    </g>
+    <g fill="#D9B45E">
+      <circle cx="52" cy="152" r="5"/><circle cx="66" cy="164" r="4.6"/><circle cx="44" cy="170" r="4.4"/><circle cx="60" cy="182" r="4.2"/>
+      <circle cx="76" cy="152" r="4.4"/><circle cx="38" cy="156" r="3.8"/><circle cx="84" cy="172" r="4"/><circle cx="52" cy="196" r="4.4"/>
+      <circle cx="70" cy="192" r="4"/><circle cx="34" cy="182" r="3.8"/>
+    </g>
+    <g fill="#E0BE72" opacity=".85">
+      <circle cx="60" cy="158" r="3.6"/><circle cx="48" cy="176" r="3.4"/><circle cx="80" cy="162" r="3.4"/><circle cx="62" cy="188" r="3.4"/>
+    </g>
+    <g transform="rotate(-12 216 118)">
+      <ellipse cx="216" cy="118" rx="12" ry="19" fill="#EFE1C4" stroke="#C6AC80" stroke-width="2.2"/>
+      <path d="M209 112c4-3 9-3 13 0M208 124c4-2 10-2 14 0" stroke="#D9C39A" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g opacity=".8"><ellipse cx="140" cy="216" rx="58" ry="8" fill="#E3D2B2" opacity=".5"/></g>`
+  },
+  /* 当归 / 红枣 / 鸡蛋 —— 养血柔肝 */
+  danggui:{
+    bg:'#F7EEE2',
+    s:`<g transform="translate(74 62) rotate(12)">
+      <path d="M0 0c12 8 15 22 11 36-3 12-9 20-6 30 2 8 6 12 5 19" stroke="#A9714F" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <path d="M0 0c12 8 15 22 11 36-3 12-9 20-6 30 2 8 6 12 5 19" stroke="#C9946F" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M3 8c8 8 10 18 8 28" stroke="#DFB396" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M-6 6c-6 2-9 0-11-4M-5 13c-7 0-10-3-11-7" stroke="#A9714F" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M8 74c-5 3-7 8-5 13M12 96c5 2 7 7 6 11" stroke="#9E6A4C" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g>
+      <path d="M160 118c0-13 21-15 32-8 8 5 6 15-4 17-9 2-28 2-28-9z" fill="#C98B6E" stroke="#A9714F" stroke-width="2.2"/>
+      <path d="M176 116c0-17 19-19 27-12 6 5 4 13-4 15-6 1-23 2-23-3z" fill="#D69C7D" stroke="#A9714F" stroke-width="2"/>
+      <path d="M190 114c0-11 15-13 21-8 4 3 2 9-4 11-4 1-17 1-17-3z" fill="#E0AC8C" stroke="#A9714F" stroke-width="1.8"/>
+      <path d="M176 116c0-4 1-7 3-9" stroke="#A9714F" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(-8 74 178)">
+      <ellipse cx="74" cy="178" rx="26" ry="20" fill="#FBF4E6" stroke="#CBB894" stroke-width="2.4"/>
+      <ellipse cx="74" cy="178" rx="9" ry="7" fill="#F0C960"/>
+    </g>
+    <g transform="rotate(10 118 188)">
+      <ellipse cx="118" cy="188" rx="23" ry="18" fill="#FDF8EE" stroke="#CBB894" stroke-width="2.2"/>
+      <ellipse cx="118" cy="188" rx="8" ry="6" fill="#F0C960"/>
+    </g>
+    <g fill="#8FA97F"><path d="M222 152c-9-8-20-9-27-5 4 8 16 10 27 5z"/></g>
+    <g opacity=".8"><ellipse cx="150" cy="220" rx="60" ry="8" fill="#E3D2B2" opacity=".5"/></g>`
+  },
+  /* 黑豆 / 黑芝麻 / 核桃 —— 补肾填精 */
+  heizhi:{
+    bg:'#F2EDE0',
+    s:`<g>
+      <path d="M74 148c0-14 22-22 40-14 12 5 10 19-2 22-12 3-38 3-38-8z" fill="#EDE3CE" stroke="#C3B79C" stroke-width="2.4"/>
+      <path d="M80 150c8 4 24 4 32-2" stroke="#D3C7AC" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+      <g fill="#33302B">
+        <ellipse cx="88" cy="136" rx="9" ry="6.4" transform="rotate(-20 88 136)"/>
+        <ellipse cx="110" cy="130" rx="8.4" ry="6" transform="rotate(14 110 130)"/>
+        <ellipse cx="100" cy="146" rx="9.4" ry="6.6" transform="rotate(-6 100 146)"/>
+        <ellipse cx="116" cy="146" rx="8" ry="5.6" transform="rotate(26 116 146)"/>
+        <ellipse cx="94" cy="156" rx="8.6" ry="6" transform="rotate(-28 94 156)"/>
+        <ellipse cx="112" cy="160" rx="8" ry="5.6" transform="rotate(10 112 160)"/>
+      </g>
+      <g fill="#6E6558" opacity=".6">
+        <ellipse cx="85" cy="134" rx="2.8" ry="1.9"/><ellipse cx="108" cy="128" rx="2.6" ry="1.7"/><ellipse cx="97" cy="144" rx="3" ry="2"/>
+      </g>
+    </g>
+    <g>
+      <path d="M190 86c22 0 38 16 38 36 0 20-16 36-38 36-20 0-36-16-36-36 0-20 16-36 36-36z" fill="#C08C55" stroke="#8A5A2C" stroke-width="2.8"/>
+      <path d="M190 86c0 20-12 32-12 44 0 10 12 20 12 20s12-10 12-20c0-12-12-24-12-44z" fill="#D9A96E" stroke="#8A5A2C" stroke-width="2"/>
+      <path d="M190 100v50" stroke="#8A5A2C" stroke-width="2" opacity=".55"/>
+      <path d="M160 104c-8 4-12 12-12 22 0 12 6 22 14 28" stroke="#8A5A2C" stroke-width="1.8" fill="none" opacity=".45"/>
+    </g>
+    <g transform="rotate(-16 244 168)">
+      <path d="M244 128c20 0 34 14 34 32 0 18-14 32-34 32-18 0-32-14-32-32 0-18 14-32 32-32z" fill="#C08C55" stroke="#8A5A2C" stroke-width="2.6"/>
+      <path d="M244 128c0 18-10 28-10 38 0 9 10 18 10 18s10-9 10-18c0-10-10-20-10-38z" fill="#D9A96E" stroke="#8A5A2C" stroke-width="1.8"/>
+      <path d="M244 142v44" stroke="#8A5A2C" stroke-width="1.8" opacity=".5"/>
+    </g>
+    <g fill="#33302B" opacity=".9">
+      <ellipse cx="44" cy="196" rx="8" ry="5.4" transform="rotate(-26 44 196)"/>
+      <ellipse cx="62" cy="208" rx="7.4" ry="5" transform="rotate(14 62 208)"/>
+      <ellipse cx="82" cy="200" rx="6.8" ry="4.6" transform="rotate(-8 82 200)"/>
+      <ellipse cx="34" cy="212" rx="6.4" ry="4.4" transform="rotate(32 34 212)"/>
+    </g>
+    <g opacity=".8"><ellipse cx="140" cy="222" rx="62" ry="8" fill="#DED4BE" opacity=".6"/></g>`
+  },
+  /* 乌梅 / 山楂 —— 酸凉敛火 */
+  wumei:{
+    bg:'#F6EDE4',
+    s:`<g>
+      <g transform="rotate(-10 106 126)"><ellipse cx="106" cy="126" rx="30" ry="24" fill="#6E4A3E" stroke="#4E332A" stroke-width="2.6"/><path d="M84 116c12-6 28-6 42 0" stroke="#8B6252" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7"/></g>
+      <g transform="rotate(12 168 148)"><ellipse cx="168" cy="148" rx="26" ry="21" fill="#77503F" stroke="#4E332A" stroke-width="2.4"/><path d="M150 140c10-5 24-5 34 0" stroke="#8B6252" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/></g>
+      <g transform="rotate(-6 220 110)"><ellipse cx="220" cy="110" rx="21" ry="17" fill="#8A5C46" stroke="#5A3A2C" stroke-width="2.2"/></g>
+    </g>
+    <g fill="#C0453A">
+      <circle cx="82" cy="176" r="11"/><circle cx="102" cy="186" r="10"/><circle cx="122" cy="176" r="11"/><circle cx="92" cy="196" r="9.5"/>
+    </g>
+    <g fill="#A63A31">
+      <circle cx="102" cy="186" r="4"/><circle cx="82" cy="176" r="4"/><circle cx="122" cy="176" r="3.6"/><circle cx="92" cy="196" r="3.4"/>
+    </g>
+    <g stroke="#6E4A3E" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M82 176c0-8 4-12 8-15"/><path d="M102 186c0-9 5-13 9-16"/><path d="M122 176c0-8 4-12 8-15"/>
+    </g>
+    <g fill="#8FA97F"><path d="M206 168c-9-8-19-9-26-5 4 8 15 10 26 5z"/></g>
+    <g opacity=".8"><ellipse cx="140" cy="220" rx="58" ry="8" fill="#E3D2B6" opacity=".55"/></g>`
+  },
+  /* 百合 / 杏仁 / 蜂蜜 —— 润燥 */
+  taoren:{
+    bg:'#F7F1E4',
+    s:`<g>
+      <g transform="rotate(-8 92 122)">
+        <path d="M92 84c10 4 14 14 13 24-2 12-8 19-13 23-5-4-11-11-13-23-1-10 3-20 13-24z" fill="#F6EBD3" stroke="#C6AC80" stroke-width="2.4"/>
+        <path d="M92 92v30" stroke="#D9C39A" stroke-width="1.8" opacity=".7"/>
+        <g fill="#CBB894" opacity=".8"><circle cx="86" cy="106" r="1.6"/><circle cx="98" cy="114" r="1.4"/></g>
+      </g>
+      <g transform="rotate(12 152 146)">
+        <path d="M152 112c9 4 12 13 11 22-2 11-7 17-11 21-4-4-9-10-11-21-1-9 2-18 11-22z" fill="#F8EEDA" stroke="#C6AC80" stroke-width="2.2"/>
+      </g>
+      <g transform="rotate(-14 204 108)">
+        <path d="M204 88c8 3 11 11 10 18-1 9-6 14-10 17-4-3-9-8-10-17-1-7 2-15 10-18z" fill="#F8EEDA" stroke="#C6AC80" stroke-width="2"/>
+      </g>
+    </g>
+    <g fill="#C2955F" stroke="#9A6E38" stroke-width="2">
+      <ellipse cx="66" cy="168" rx="14" ry="18" transform="rotate(-24 66 168)"/>
+      <ellipse cx="92" cy="188" rx="13" ry="17" transform="rotate(18 92 188)"/>
+      <ellipse cx="116" cy="166" rx="12.5" ry="16" transform="rotate(-8 116 166)"/>
+      <ellipse cx="88" cy="208" rx="12" ry="15.5" transform="rotate(30 88 208)"/>
+    </g>
+    <g fill="#E4BE8C" opacity=".9">
+      <ellipse cx="61" cy="163" rx="5.4" ry="8"/><ellipse cx="87" cy="183" rx="5" ry="7.6"/><ellipse cx="112" cy="161" rx="4.6" ry="7"/>
+    </g>
+    <g>
+      <path d="M164 186h70c0 19-15 30-35 30s-35-11-35-30z" fill="#E8B45C" stroke="#B07E33" stroke-width="2.6"/>
+      <ellipse cx="199" cy="186" rx="35" ry="10" fill="#F2C97E" stroke="#B07E33" stroke-width="2.2"/>
+      <path d="M182 183c6 5 30 5 38-1" stroke="#C79244" stroke-width="2" fill="none" opacity=".55"/>
+      <path d="M234 190c11 0 14 9 8 14-4 4-9 4-12 0" stroke="#B07E33" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M176 176c5-8 4-14 1-18" stroke="#C79244" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6"/>
+    </g>
+    <g opacity=".8"><ellipse cx="146" cy="220" rx="62" ry="8" fill="#E3D2B2" opacity=".5"/></g>`
+  },
+  /* 桑葚 / 竹叶 / 莲子心 —— 清心降火 */
+  sangye:{
+    bg:'#F3EFE1',
+    s:`<g>
+      <g transform="rotate(-12 100 118)">
+        <path d="M100 68c19 9 26 27 21 44-4 17-14 23-21 27-7-4-17-10-21-27-5-17 2-35 21-44z" fill="#4A3A52" stroke="#2E2434" stroke-width="2.6"/>
+        <path d="M100 68v66" stroke="#2E2434" stroke-width="1.8" opacity=".6"/>
+        <path d="M100 78c2-6 6-9 10-10-1 6-5 9-10 10z" fill="#6E9A5E"/>
+        <g fill="#8E7CA8" opacity=".95">
+          <ellipse cx="87" cy="94" rx="3.6" ry="2.6" transform="rotate(-20 87 94)"/>
+          <ellipse cx="113" cy="88" rx="3.2" ry="2.4" transform="rotate(14 113 88)"/>
+          <ellipse cx="104" cy="106" rx="3.4" ry="2.5"/>
+          <ellipse cx="85" cy="114" rx="3.2" ry="2.3" transform="rotate(-14 85 114)"/>
+          <ellipse cx="114" cy="120" rx="3.4" ry="2.5" transform="rotate(18 114 120)"/>
+          <ellipse cx="99" cy="124" rx="3" ry="2.2"/>
+        </g>
+      </g>
+      <g transform="rotate(14 154 146)">
+        <path d="M154 102c16 8 22 24 18 37-4 16-12 20-18 24-6-4-14-8-18-24-4-13 2-29 18-37z" fill="#3F3147" stroke="#2E2434" stroke-width="2.4"/>
+        <g fill="#8E7CA8" opacity=".9"><ellipse cx="143" cy="124" rx="3.2" ry="2.3"/><ellipse cx="164" cy="120" rx="3" ry="2.2"/><ellipse cx="154" cy="140" rx="3.2" ry="2.3"/></g>
+      </g>
+      <g transform="rotate(-8 206 108)">
+        <path d="M206 74c13 7 18 20 15 31-3 13-10 17-15 20-5-3-12-7-15-20-3-11 2-24 15-31z" fill="#4A3A52" stroke="#2E2434" stroke-width="2.2"/>
+        <g fill="#8E7CA8" opacity=".85"><ellipse cx="198" cy="94" rx="3" ry="2.2"/><ellipse cx="214" cy="92" rx="2.8" ry="2"/></g>
+      </g>
+    </g>
+    <g stroke="#6E9A5E" stroke-width="4.6" fill="none" stroke-linecap="round">
+      <path d="M40 176c16-12 34-8 44 2"/>
+    </g>
+    <g fill="#7FAE6B">
+      <path d="M44 154c-8-18-26-24-37-20 2 14 15 23 37 20z"/>
+      <path d="M60 160c11-14 29-18 39-12-4 13-18 17-39 12z" opacity=".88"/>
+      <path d="M32 178c-9-11-21-13-27-8 4 9 16 12 27 8z" opacity=".72"/>
+    </g>
+    <g>
+      <path d="M192 190h60c0 15-13 25-30 25s-30-10-30-25z" fill="#FBF4E4" stroke="#C6AC80" stroke-width="2.6"/>
+      <ellipse cx="222" cy="190" rx="30" ry="9" fill="#F3E7CE" stroke="#C6AC80" stroke-width="2"/>
+      <g fill="#5E7A4E">
+        <ellipse cx="210" cy="190" rx="6" ry="3.4" transform="rotate(-14 210 190)"/>
+        <ellipse cx="222" cy="191" rx="6.4" ry="3.6" transform="rotate(8 222 191)"/>
+        <ellipse cx="234" cy="189" rx="5.6" ry="3.2" transform="rotate(-6 234 189)"/>
+      </g>
+      <path d="M252 195c9 0 11 8 6 12-3 3-8 3-10 0" stroke="#C6AC80" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g opacity=".8"><ellipse cx="140" cy="224" rx="62" ry="8" fill="#E0D5BC" opacity=".6"/></g>`
+  },
+  /* 桑叶 / 薄荷 / 菊花 —— 疏风清肝 */
+  juancai:{
+    bg:'#F1F1E4',
+    s:`<g>
+      <g transform="translate(44 70)">
+        <path d="M2 104c6-32 20-58 38-78" stroke="#7BA05F" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M14 80c-9-15-24-21-33-17 1 13 13 22 33 17z" fill="#8FB573"/>
+        <path d="M27 56c-2-15-13-23-22-22 1 12 9 20 22 22z" fill="#7FA866"/>
+        <path d="M22 66c11-12 26-14 34-9-4 11-16 15-34 9z" fill="#9CBE82"/>
+        <path d="M36 42c9-10 22-11 28-6-4 10-15 12-28 6z" fill="#8FB573"/>
+        <path d="M8 96c-8-11-18-14-24-10 3 8 13 11 24 10z" fill="#A3C489"/>
+      </g>
+      <g transform="translate(172 60)">
+        <path d="M0 118c4-34 13-62 26-84" stroke="#6E9A5E" stroke-width="4.6" fill="none" stroke-linecap="round"/>
+        <path d="M12 90c-10-13-24-16-32-11 3 11 14 17 32 11z" fill="#86AE72"/>
+        <path d="M21 62c9-10 22-12 29-6-5 9-16 11-29 6z" fill="#9CBE82"/>
+        <path d="M17 76c11-10 26-10 33-4-6 9-17 10-33 4z" fill="#7FA866"/>
+      </g>
+      <g transform="translate(126 138)">
+        <g fill="#E8C85E">
+          <ellipse cx="0" cy="-9" rx="5" ry="9"/><ellipse cx="0" cy="9" rx="5" ry="9"/>
+          <ellipse cx="-9" cy="0" rx="9" ry="5"/><ellipse cx="9" cy="0" rx="9" ry="5"/>
+          <ellipse cx="-6.5" cy="-6.5" rx="6" ry="7" transform="rotate(45 -6.5 -6.5)"/>
+          <ellipse cx="6.5" cy="-6.5" rx="6" ry="7" transform="rotate(-45 6.5 -6.5)"/>
+          <ellipse cx="-6.5" cy="6.5" rx="6" ry="7" transform="rotate(-45 -6.5 6.5)"/>
+          <ellipse cx="6.5" cy="6.5" rx="6" ry="7" transform="rotate(45 6.5 6.5)"/>
+        </g>
+        <circle cx="0" cy="0" r="6" fill="#C9A238"/>
+      </g>
+      <g transform="translate(196 146)">
+        <g fill="#EBD07A">
+          <ellipse cx="0" cy="-8" rx="4.4" ry="8"/><ellipse cx="0" cy="8" rx="4.4" ry="8"/>
+          <ellipse cx="-8" cy="0" rx="8" ry="4.4"/><ellipse cx="8" cy="0" rx="8" ry="4.4"/>
+        </g>
+        <circle cx="0" cy="0" r="5" fill="#C9A238"/>
+      </g>
+    </g>
+    <g opacity=".8"><ellipse cx="140" cy="218" rx="60" ry="8" fill="#DEDCC4" opacity=".65"/></g>`
+  },
+  /* 生姜 / 桂圆 / 红枣 —— 温中散寒 */
+  shengjiang:{
+    bg:'#F8EEDD',
+    s:`<g transform="translate(56 76) rotate(-12)">
+      <path d="M8 96c-2-16 6-30 20-34 14-4 28 2 32 14 3 10-2 20-12 24-10 4-14 12-24 14-10 2-15-6-16-18z" fill="#E8BE7E" stroke="#B88A48" stroke-width="2.6"/>
+      <path d="M6 72c-8-3-13 3-11 10 1 6 8 8 12 4" fill="#EFC98F" stroke="#B88A48" stroke-width="2.2"/>
+      <path d="M22 74c6-8 16-10 24-6" stroke="#C9985C" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <g fill="#C9985C" opacity=".6"><circle cx="36" cy="90" r="1.8"/><circle cx="48" cy="82" r="1.5"/></g>
+    </g>
+    <g transform="translate(150 92) rotate(10)">
+      <path d="M6 84c-2-14 6-26 18-30 12-4 24 2 28 12 3 9-2 17-10 21-9 3-12 10-21 12-9 1-14-5-15-15z" fill="#EFC98F" stroke="#B88A48" stroke-width="2.4"/>
+      <path d="M20 66c5-7 14-9 20-5" stroke="#C9985C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g fill="#C0453A">
+      <ellipse cx="74" cy="196" rx="15" ry="12" transform="rotate(-14 74 196)"/>
+      <ellipse cx="104" cy="206" rx="13" ry="10.5" transform="rotate(10 104 206)"/>
+    </g>
+    <g stroke="#8A2E28" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M74 184c0-6 2-9 5-11"/><path d="M104 195c0-6 2-9 5-11"/>
+    </g>
+    <g fill="#A9703C">
+      <circle cx="160" cy="180" r="11"/><circle cx="180" cy="192" r="10"/><circle cx="196" cy="178" r="10.5"/><circle cx="168" cy="200" r="9.5"/>
+    </g>
+    <g fill="#C68B52">
+      <circle cx="157" cy="176" r="3.6"/><circle cx="177" cy="188" r="3.4"/><circle cx="193" cy="174" r="3.4"/><circle cx="165" cy="196" r="3.2"/>
+    </g>
+    <g opacity=".8"><ellipse cx="140" cy="222" rx="62" ry="8" fill="#E3D2B2" opacity=".55"/></g>`
+  }
+};
+/* 实物照片型插画：部分食疗方使用实拍图 */
+const RECIPE_PHOTO={ li: PHOTO_LI, danggui: PHOTO_DANGGUI,
+  p_chixiaodou: PHOTO_CHIXIAODOU, p_fuling: PHOTO_FULING, p_heizhi: PHOTO_HEIZHI,
+  p_sangye: PHOTO_SANGYE, p_lianzi: PHOTO_LIANZI, p_guiyuan: PHOTO_GUIYUAN,
+  p_meigui: PHOTO_MEIGUI, p_huangqi: PHOTO_HUANGQI,
+  q_shengjiang: PHOTO_Q_SHENGJIANG, q_taoren: PHOTO_Q_TAOREN, q_wumei: PHOTO_Q_WUMEI,
+  q_fuling: PHOTO_Q_FULING, q_heizhi: PHOTO_Q_HEIZHI, q_juancai: PHOTO_Q_JUANCAI };
+function rxPhotoSrc(key){ return RECIPE_PHOTO[key]||null; }
+/* 各实拍图的宽高比：不同来源图比例可能不同（16:9 / 16:10 等），
+   需按图实际比例贴合框高。页面加载时预取 naturalWidth/Height 建表。 */
+const RX_PHOTO_RATIO={};
+(function(){
+  for(const k in RECIPE_PHOTO){
+    const im=new Image();
+    im.onload=()=>{ if(im.naturalWidth&&im.naturalHeight) RX_PHOTO_RATIO[k]=im.naturalWidth/im.naturalHeight; };
+    im.src=RECIPE_PHOTO[k];
+  }
+})();
+function rxPhotoRatio(key){
+  if(!RECIPE_PHOTO[key]) return null;                 // 非照片（SVG）
+  const r=RX_PHOTO_RATIO[key];
+  return r||1100/687;                                 // 未预取完成时的兜底值
+}
+/* canvas 绘制专用源：file:// 下相对路径图片会污染画布导致 toDataURL 抛错，
+   故优先取 rx-photos.js 提供的 base64；该文件缺失时回退到相对路径（导出将降级为提示）。 */
+function rxPhotoDrawSrc(key){
+  const B=(typeof RX_PHOTO_B64!=='undefined')?RX_PHOTO_B64:null;
+  if(B&&B[key]) return B[key];
+  return rxPhotoSrc(key);
+}
+function rxPhotoAlt(key){
+  const R=RECIPES[Object.keys(RECIPES).find(k=>RECIPES[k].ill===key)]||null;
+  if(R) return R.name;
+  const Q=QI_RECIPE[Object.keys(QI_RECIPE).find(k=>QI_RECIPE[k].ill===key)]||null;
+  return Q?Q.name:'食疗方实拍图';
+}
+function rxPhoto(key){
+  const src=rxPhotoSrc(key);
+  if(!src) return null;
+  return `<div class="rx-fig photo"><img src="${src}" alt="${esc(rxPhotoAlt(key))} 实拍图"><div class="rx-shade"></div></div>`;
+}
+function rxThumb(key){
+  const src=rxPhotoSrc(key);
+  if(src) return `<img src="${src}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+  return rxIll(key);
+}
+function rxIll(key){
+  const I=RECIPE_ILL[key]||RECIPE_ILL.shanyao;
+  const seed=key.split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  return `<svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="食疗方插图">
+    <defs><radialGradient id="rxg_${key}" cx="50%" cy="42%" r="66%">
+      <stop offset="0%" stop-color="#FEFAF2"/><stop offset="68%" stop-color="${I.bg}"/><stop offset="100%" stop-color="#E7D9C0"/>
+    </radialGradient></defs>
+    <rect width="280" height="240" fill="url(#rxg_${key})"/>
+    <g opacity=".45" stroke="#DCCBAB" stroke-width="1.2" fill="none">
+      <path d="M0 176c40-14 66 6 100-4s54-22 88-13 58 2 92-8"/>
+      <path d="M0 190c44-11 70 7 104-2s52-20 86-11 54 0 90-9"/>
+    </g>
+    <g opacity=".3" fill="#D8C6A8">
+      <circle cx="${34+seed%17}" cy="${44+seed%23}" r="${2.4+(seed%3)*0.5}"/>
+      <circle cx="${248-(seed%19)}" cy="${58+seed%13}" r="${2.2+(seed%2)*0.6}"/>
+      <circle cx="${196+(seed%11)}" cy="${28+seed%9}" r="2"/>
+    </g>
+    ${I.s}
+  </svg>`;
+}
+const RECIPES = {
+  '甲':{ // 土运太过 → 脾困湿盛
+    name:'赤小豆薏米山药汤', effect:'健脾祛湿 · 化痰轻身', ill:'p_chixiaodou',
+    match:'土运太过 · 湿浊内盛｜配 赤小豆·薏苡仁·山药',
+    desc:'土运太过之年湿气偏胜，脾土壅滞易生痰湿。此汤取「淡渗利湿、甘平健脾」之意，赤小豆利水、薏苡仁渗湿、山药补脾而不腻，芡实固脾收湿，是湿重体质的日常底方。',
+    ing:['赤小豆 30g（非红豆，粒细长者为佳）','生薏苡仁 30g（孕期改用炒薏米）','鲜山药 150g（干山药 30g）','芡实 15g、陈皮 3g','生姜 2 片（中和薏米之凉）'],
+    steps:['赤小豆、薏苡仁、芡实淘净，冷水浸泡 2 小时（隔夜更佳）。','加水约 1200ml，大火煮沸后转小火煮 40 分钟至豆开花。','鲜山药去皮切滚刀块（戴手套防痒），与陈皮、姜片同入锅，再煮 20 分钟。','煮至山药软糯、汤色微稠即可，勿加糖；喜甜可放 1 枚蜜枣。'],
+    tip:'每周 2–3 次，作早餐或午后点心。配合少甜腻、饭后缓行百步，祛湿效果更佳。',
+    warn:'孕妇去薏苡仁、加炒白扁豆 20g；口干便结、舌红少苔者不宜久服。'
+  },
+  '己':{ // 土运不及 → 脾气虚
+    name:'山药茯苓小米粥', effect:'健脾益气 · 养胃和中', ill:'p_fuling',
+    match:'土运不及 · 脾气本虚｜配 山药·茯苓·小米',
+    desc:'土运不及，脾气本虚而风木乘之，运化无力。此粥以小米养胃、山药补脾、茯苓健脾渗湿、莲子红枣补中益气，温软易化，最宜脾虚食少、食后易胀者长期服用。',
+    ing:['小米 50g（或小米 30g＋大米 20g）','鲜山药 100g','茯苓粉 10g（或茯苓片 10g 打粉）','莲子 15g（去心）、红枣 3 枚去核','清水约 900ml'],
+    steps:['小米淘洗一遍，莲子温水泡 30 分钟。','水沸后下小米、莲子，小火煮 20 分钟，其间搅动防粘底。','山药去皮切小丁，与红枣同入锅，续煮 15 分钟至粥稠。','关火前撒入茯苓粉，搅匀再焖 3 分钟即可。'],
+    tip:'每日早餐一碗，温食为宜。食后可掌心顺时针摩腹 36 圈，助脾运化。',
+    warn:'感冒发热、腹胀苔厚腻时暂缓；糖尿病患者控制总量、不加糖。'
+  },
+  '丙':{ // 水运太过 → 肾寒
+    name:'黑芝麻核桃黑豆浆', effect:'温肾填精 · 润养腰膝', ill:'p_heizhi',
+    match:'水运太过 · 寒水偏盛｜配 黑豆·黑芝麻·核桃',
+    desc:'水运太过则寒气流行，肾阳易为寒困。此浆取「黑入肾」之法，黑豆补肾、黑芝麻填精、核桃温肾润肠，佐少量生姜以散寒，温而不燥，适合畏寒肢冷、腰膝酸重者晨起温饮。',
+    ing:['黑豆 40g、黑芝麻 15g','核桃仁 2 个（约 15g）','生姜 1 片（约 2g）','清水 800ml，可加去核红枣 2 枚调味'],
+    steps:['黑豆提前浸泡 6–8 小时（或隔夜）。','所有材料入破壁机，加水至 800ml，选「豆浆」或「米糊」程序。','打好后小火再煮 3 分钟彻底煮透（黑豆须熟透，生豆浆有毒）。','滤渣与否随意，温热饮，勿冰镇。'],
+    tip:'每周 3–4 次，早餐温饮。冬日可加桂圆 2 颗；配合睡前温水泡脚 15 分钟。',
+    warn:'慢性肾病、痛风急性期及高尿酸者慎用豆类；腹泻便溏者减黑芝麻用量。'
+  },
+  '辛':{ // 水运不及 → 肾精虚
+    name:'桑葚枸杞黑豆汤', effect:'补肾填精 · 养血乌发', ill:'p_sangye',
+    match:'水运不及 · 肾精偏弱｜配 桑葚·枸杞·黑豆',
+    desc:'水运不及，肾精本虚，易见精力不足、腰膝酸软、健忘耳鸣。此汤以桑葚滋阴补血、枸杞养肝肾、黑豆补肾、核桃润养，取「滋而不腻、补而不燥」之旨，宜长期缓补。',
+    ing:['黑豆 30g、干桑葚 15g（鲜桑葚 40g）','枸杞 10g、核桃仁 15g','陈皮 3g（防滋腻碍胃）','清水 900ml，可加冰糖少许'],
+    steps:['黑豆浸泡 4 小时以上。','黑豆加水先煮 30 分钟至微软。','入桑葚、核桃、陈皮，续煮 15 分钟。','关火前 3 分钟下枸杞（久煮失效），温服。'],
+    tip:'每周 3 次，下午 5–7 点（肾经当令）温服更佳。配合早睡、节劳以保精。',
+    warn:'脾虚便溏、痰湿重者少量频服；感冒期间停用；糖尿病不加糖。'
+  },
+  '戊':{ // 火运太过 → 心火
+    name:'莲子心竹叶茶', effect:'清心降火 · 除烦安神', ill:'p_lianzi',
+    match:'火运太过 · 心火偏亢｜配 莲子心·竹叶·麦冬',
+    desc:'火运太过则炎暑流行，心火易上炎而见心烦、口疮、失眠。此茶取莲子心清心火、竹叶导热下行、麦冬养阴生津、甘草和中，苦而不伤正，宜心火偏旺者午后代茶。',
+    ing:['莲子心 2g（约 20 根，味苦可减至 1g）','淡竹叶 3g、麦冬 6g','生甘草 2g','开水 500ml'],
+    steps:['所有材料放入杯中，冲入 95℃ 以上沸水。','加盖焖泡 8–10 分钟，待温饮用。','可续水 2 次，当日饮完，勿隔夜。'],
+    tip:'每日 1 杯，午后至傍晚饮用（过晚易影响睡眠）。配合午间小憩 20 分钟、少怒静心。',
+    warn:'脾胃虚寒、易腹泻者不宜；低血压、心律偏慢者慎用莲子心；孕妇忌用。'
+  },
+  '癸':{ // 火运不及 → 心阳虚
+    name:'桂圆红枣小米粥', effect:'温养心阳 · 益气安神', ill:'p_guiyuan',
+    match:'火运不及 · 心阳偏弱｜配 桂圆·红枣·小米',
+    desc:'火运不及则心气本虚，寒水乘之，常见心悸气短、手足发凉、精神不振。此粥以桂圆温养心脾、红枣补中益气、小米养胃安神，佐生姜温通阳气，温润平和，宜晨起或睡前温食。',
+    ing:['小米 50g、桂圆肉 8 粒','红枣 3 枚去核、生姜 2 片','清水 900ml，可加枸杞 6g'],
+    steps:['小米淘净，红枣撕开、桂圆肉稍冲洗。','水沸下小米、红枣、姜片，小火煮 20 分钟。','入桂圆肉续煮 8 分钟至粥稠香浓。','关火前撒枸杞，焖 3 分钟即可。'],
+    tip:'每日早餐或晚餐一碗。睡前热水泡脚至微汗，助阳入阴。',
+    warn:'口干咽痛、舌红苔黄（有内热）者不宜；血糖偏高者去桂圆、减红枣。'
+  },
+  '庚':{ // 金运太过 → 肺燥
+    name:'雪梨银耳百合羹', effect:'润肺生津 · 清燥止咳', ill:'li',
+    match:'金运太过 · 燥气偏盛｜配 雪梨·银耳·百合',
+    desc:'金运太过则燥气流行，肺金偏亢而易伤津液，常见干咳少痰、口鼻干燥、皮肤发干。此羹以银耳滋阴润燥、雪梨清肺生津、百合润肺安神，是秋燥时节的经典润养方。',
+    ing:['干银耳 1 朵（约 10g）、雪梨 1 个','鲜百合 30g（干百合 10g）','冰糖少许、枸杞 6g','清水 900ml'],
+    steps:['银耳冷水泡发 2 小时，去黄蒂撕小朵。','银耳加水小火炖 40 分钟至出胶（汤略稠）。','雪梨去核切块（不去皮更润），与百合同入锅炖 20 分钟。','加冰糖煮化，关火前放枸杞，温热食用。'],
+    tip:'每周 2–3 次，秋冬尤宜。配合多饮温水、室内适度加湿、忌辛辣烧烤。',
+    warn:'风寒咳嗽（痰白清稀、怕冷）不宜；糖尿病患者以罗汉果代冰糖。'
+  },
+  '乙':{ // 金运不及 → 肺卫虚
+    name:'黄芪山药炖鸡汤', effect:'补肺固表 · 益气御风', ill:'p_huangqi',
+    match:'金运不及 · 肺卫不足｜配 黄芪·山药·红枣',
+    desc:'金运不及则肺气本虚、卫外不固，易感冒、气短、动辄汗出。此汤以黄芪补气固表、山药补脾益肺（培土生金）、红枣养血、生姜散寒，补而不燥，宜换季与流感季前调养。',
+    ing:['黄芪 15g、鲜山药 150g','鸡腿 1 只（约 250g，去皮更清）','红枣 3 枚去核、生姜 3 片','枸杞 6g、清水 1200ml'],
+    steps:['鸡腿斩块冷水下锅焯去血沫，捞出冲净。','鸡块、黄芪、红枣、姜片入砂锅，加水大火煮沸转小火炖 50 分钟。','入山药块续炖 20 分钟至软糯。','关火前放枸杞，以少许盐调味（宜淡）。'],
+    tip:'每周 1–2 次。配合适度户外活动以强卫气，汗后及时擦干避风。',
+    warn:'感冒发热、咽痛期间停用；高血压者黄芪减至 10g；体质偏热易上火者慎用。'
+  },
+  '壬':{ // 木运太过 → 肝旺脾弱
+    name:'玫瑰陈皮小米粥', effect:'疏肝理气 · 健脾和胃', ill:'p_meigui',
+    match:'木运太过 · 肝旺乘脾｜配 玫瑰·陈皮·小米',
+    desc:'木运太过则肝气易旺而乘脾土，常见情绪波动、胁胀、眠浅，脾胃随之受累。此粥以玫瑰花疏肝解郁、陈皮理气健脾、小米养胃、红枣补中，取「见肝之病，知肝传脾，当先实脾」之意。',
+    ing:['小米 50g、干玫瑰花 5 朵','陈皮 3g、红枣 3 枚去核','茯苓粉 6g（可选）','清水 900ml'],
+    steps:['小米淘净，陈皮温水泡软切丝。','水沸下小米、陈皮、红枣，小火煮 25 分钟至粥稠。','关火后放入玫瑰花，加盖焖 5 分钟（久煮香气尽失）。','可调入茯苓粉，搅匀温食。'],
+    tip:'每日早餐一碗。配合早睡养肝、每日散步 20 分钟、少怒多宽。',
+    warn:'玫瑰花活血，孕妇及经量过多者慎用；胃酸过多者陈皮减量。'
+  },
+  '丁':{ // 木运不及 → 肝血虚
+    name:'当归红枣炖蛋', effect:'养血柔肝 · 补虚润燥', ill:'danggui',
+    match:'木运不及 · 肝血偏弱｜配 当归·红枣·鸡蛋',
+    desc:'木运不及则肝血本虚，易疲乏力、目涩、爪甲不荣。此方以当归养血活血、红枣补中益气、鸡蛋滋阴养血，少佐生姜温通，取「补血而不滞」之意，是女性与久视劳心者的日常调养方。',
+    ing:['当归片 6g（归身为主）','红枣 4 枚去核、鸡蛋 1–2 个','生姜 2 片、红糖少许','清水 700ml'],
+    steps:['鸡蛋冷水下锅煮熟，剥壳后用牙签扎数孔（更易入味）。','当归、红枣、姜片加水煮 20 分钟出味。','放入鸡蛋与红糖，小火再煮 10 分钟。','喝汤吃蛋，当归片弃去不食。'],
+    tip:'每周 2–3 次，经期后连服 3 天尤佳。配合早睡、用眼每半时辰远眺歇目。',
+    warn:'经期量多、出血倾向及感冒发热者停用；大便稀溏者当归减至 3g；孕妇忌用。'
+  }
+};
+/* 六气兼调方（地支） */
+const QI_RECIPE = {
+  jueyin:{name:'桑菊薄荷饮', effect:'疏风清肝 · 利头目', ill:'q_juancai',
+    match:'厥阴风木 · 风气偏动｜配 桑叶·菊花·薄荷',
+    desc:'风木司天，风气偏动，易见头目不清、咽痒、情绪易亢。此饮取桑叶、菊花清肝疏风，薄荷轻宣上焦，甘草和中，宜春风起时或头面不畅时代茶。',
+    ing:['桑叶 5g、菊花 5g','薄荷 2g（后下）、甘草 2g','开水 500ml'],
+    steps:['桑叶、菊花、甘草入杯，冲入沸水焖 5 分钟。','放入薄荷再焖 2 分钟即可（薄荷久泡易失香）。','当日饮完，勿隔夜。'],
+    tip:'每日 1 杯，上午饮用。配合避大风直吹、调畅情志。',
+    warn:'脾胃虚寒、易腹泻者减量；低血压者慎用菊花。'},
+  shaoyin:{name:'海带黑豆排骨汤', effect:'咸寒清热 · 滋阴降火', ill:'q_heizhi',
+    match:'少阴君火 · 上焦偏热｜配 海带·黑豆·排骨',
+    desc:'君火司天，天时偏热，上焦与心系易热。此汤以海带咸寒软坚、黑豆补肾清热、排骨滋阴，取「咸寒胜热」之旨，清而不峻，宜面红、口疮、易烦者。',
+    ing:['海带结 80g（泡发）、黑豆 30g','排骨 200g、生姜 2 片','清水 1200ml、盐少许'],
+    steps:['黑豆浸泡 2 小时，海带泡发洗净切段。','排骨焯水去沫。','全部材料入锅，大火煮沸转小火炖 60 分钟。','以少许盐调味，喝汤食料。'],
+    tip:'每周 1–2 次。配合午间小憩、静心少怒。',
+    warn:'甲状腺疾病（尤其甲亢）者慎用海带；脾胃虚寒者加姜片。'},
+  taiyin:{name:'陈皮茯苓薏米茶', effect:'苦温燥湿 · 健脾化浊', ill:'q_fuling',
+    match:'太阴湿土 · 湿困脾土｜配 陈皮·茯苓·薏苡仁',
+    desc:'湿土司天，天时偏湿，脾土易为湿困。此茶以陈皮理气燥湿、茯苓健脾渗湿、薏苡仁利水，气化则湿化，宜身重、口黏、舌苔厚腻者日常代茶。',
+    ing:['陈皮 5g、茯苓片 10g','炒薏苡仁 15g','开水 600ml'],
+    steps:['陈皮温水泡软，茯苓、薏米略冲洗。','材料入保温杯，冲入沸水焖 20 分钟。','可反复冲泡 2 次，当日饮完。'],
+    tip:'每日 1 杯。配合少甜腻、居室除湿、衣着透气。',
+    warn:'阴虚津少、口干便结者不宜；孕妇去薏米。'},
+  shaoyang:{name:'乌梅山楂饮', effect:'酸凉敛火 · 生津开胃', ill:'q_wumei',
+    match:'少阳相火 · 火气偏胜｜配 乌梅·山楂·甘草',
+    desc:'相火司天，火气偏胜，易生燥火、口干口苦。此饮以乌梅酸收敛火生津、山楂消食化滞、甘草和中，酸甘化阴，宜春夏燥热、食欲不振时温饮。',
+    ing:['乌梅 3 枚、山楂片 10g','甘草 2g、冰糖少许','清水 700ml'],
+    steps:['乌梅、山楂、甘草洗净，加水浸泡 20 分钟。','大火煮沸转小火煮 20 分钟。','加冰糖煮化，滤渣取汁，温热或常温饮用。'],
+    tip:'每周 2–3 次，饭后饮。胃酸多者宜淡、宜少。',
+    warn:'胃溃疡、胃酸过多者慎用；不宜空腹大量饮用。'},
+  yangming:{name:'百合杏仁蜜饮', effect:'苦温润燥 · 降气止咳', ill:'q_taoren',
+    match:'阳明燥金 · 燥气偏盛｜配 百合·杏仁·蜂蜜',
+    desc:'燥金司天，燥气偏盛，肺与皮毛易燥。此饮以百合润肺、杏仁降气止咳、蜂蜜润燥滑肠，少佐陈皮行气，润而不腻，宜干咳、便结、皮肤干者。',
+    ing:['干百合 10g、南杏仁 10g','陈皮 2g、蜂蜜 1 小匙','清水 600ml'],
+    steps:['百合温水泡 30 分钟，杏仁略捣碎。','百合、杏仁、陈皮加水煮 20 分钟。','待温至 60℃ 以下调入蜂蜜（高温破坏蜜效）。'],
+    tip:'每日 1 杯，早晚分服。配合多饮温水、忌辛辣煎炸。',
+    warn:'苦杏仁（北杏）有小毒，须用南杏（甜杏仁）；腹泻者减蜂蜜。'},
+  taiyang:{name:'生姜桂圆红枣茶', effect:'辛热散寒 · 温通阳气', ill:'q_shengjiang',
+    match:'太阳寒水 · 寒气偏盛｜配 生姜·桂圆·红枣',
+    desc:'寒水司天，寒气偏盛，肾与下焦易寒。此茶以生姜辛温散寒、桂圆温养心脾、红枣补中益气，甘辛合用，温而不烈，宜畏寒肢冷、腹中冷痛者晨起温饮。',
+    ing:['生姜 3 片（约 6g，带皮）','桂圆肉 5 粒、红枣 3 枚去核','红糖少许、清水 500ml'],
+    steps:['生姜切薄片，红枣撕开。','全部材料加水煮沸后转小火煮 12 分钟。','加红糖煮化，趁温热饮用，姜片可食。'],
+    tip:'每日晨起 1 杯（过午少饮，以免动火）。配合护腰足、睡前泡脚。',
+    warn:'阴虚火旺、口干咽痛、痔疮出血者不宜；孕妇慎用桂圆。'}
+};
+
+
+/* ===== 先天体质标签 / 宜忌 / 运气生成数 / 特殊年份 ===== */
+const YUN_LABEL = {
+  '甲':{zh:'痰湿内盛',en:'Phlegm-damp interior excess'},
+  '己':{zh:'脾虚气弱',en:'Spleen-Qi weakness'},
+  '丙':{zh:'寒水偏盛',en:'Cold-water predominant'},
+  '辛':{zh:'肾虚精弱',en:'Kidney essence weak'},
+  '戊':{zh:'心火亢旺',en:'Heart-Fire exuberant'},
+  '癸':{zh:'心阳不足',en:'Heart-Yang deficient'},
+  '庚':{zh:'燥金偏盛',en:'Dryness-metal predominant'},
+  '乙':{zh:'肺卫不足',en:'Lung defense insufficient'},
+  '壬':{zh:'肝旺脾弱',en:'Liver exuberant, Spleen weak'},
+  '丁':{zh:'肝血不足',en:'Liver-blood insufficient'}
+};
+const QI_MOD = {
+  jueyin:{zh:'兼风',en:'with wind'}, shaoyin:{zh:'兼热',en:'with heat'},
+  taiyin:{zh:'兼湿',en:'with damp'}, shaoyang:{zh:'兼火',en:'with fire'},
+  yangming:{zh:'兼燥',en:'with dryness'}, taiyang:{zh:'兼寒',en:'with cold'}
+};
+const AVOID = {
+  '甲':{zh:'甜腻、生冷、油腻宜节制：奶茶甜点、油炸烧烤、肥甘厚味及冰镇饮料、生冷瓜果，皆易助湿生痰、困遏脾运。宜清淡温食、每餐七分饱，饭后缓行以助运化。',en:'sweet-greasy, cold-raw, oily (breeds damp-phlegm)'},
+  '己':{zh:'生冷瓜果与暴饮暴食偏伤脾：冰饮、生鱼片、大量寒性水果，及饥饱无常、吃得过撑，皆损脾阳、滞碍运化。宜定时定量、温软易消化，细嚼慢咽，忌边食边饮大量水。',en:'cold fruits, overeating (harms Spleen)'},
+  '丙':{zh:'生冷寒凉与冰饮须避：冰镇食品、生凉瓜果、久处低温环境易伤肾阳、凝滞气血。宜温食暖身，寒冬尤当护腰足、少涉水受寒，出汗后及时擦干避风。',en:'cold-raw, iced drinks (damages Yang)'},
+  '辛':{zh:'熬夜、过劳、房劳易耗肾精：长期睡眠不足、强力劳作、过度耗散皆令精气亏虚。宜节欲保精、早睡养肾、劳逸有度，冬日少耗散，房事有节。',en:'staying up, overwork, excess (drains essence)'},
+  '戊':{zh:'辛辣、酒与温燥之物助火：辣椒、烈酒、花椒八角、烧烤煎炸易引心火上炎。宜清淡微苦、清凉润燥，忌烦躁暴怒、烈酒咖啡，午后少浓茶。',en:'acrid, alcohol, warming-dry (fuels fire)'},
+  '癸':{zh:'生冷与过度清凉伤心阳：冰饮、寒凉药食、久处空调冷环境易致心阳不振。宜温通心阳、适度辛温，避风口与骤冷，睡前热水泡脚助阳入阴。',en:'cold-raw, over-cooling (harms Yang)'},
+  '庚':{zh:'辛辣、酒与燥热伤津：辣椒烈酒、煎炸烘焙、过咸皆耗伤肺津胃液。宜润燥为先，多饮温水，常食白色润肺之品，居室勿过燥热。',en:'acrid, alcohol, dry-heat (harms fluid)'},
+  '乙':{zh:'风寒、过汗与耗散伤肺卫：当风直吹、大汗淋漓、过度发汗与劳累皆令卫外不固。宜避风寒、适度收敛、微汗即止，换季与流感季尤护颈背，汗后避风。',en:'wind-cold, excess sweat, dispersion (harms defense)'},
+  '壬':{zh:'暴怒与过酸收涩助肝克脾：大怒伤肝、过食酸涩壅滞气机。宜舒肝解郁、少怒多宽，常食黄色健脾食物以防肝木乘土，情志舒畅胜服药。',en:'rage, excessive sour-astringent (feeds Liver overpowering Spleen)'},
+  '丁':{zh:'耗血、郁怒与熬夜伤肝血：久视用目、思虑郁结、动怒及晚睡皆耗肝血。宜养血柔肝、早睡养肝、少思少怒，远烟酒，用眼每半时辰歇目。',en:'blood-draining, anger, staying up (harms Liver-blood)'}
+};
+const AVOID_QI = {
+  taiyang:{zh:'寒水司天之年，保暖避寒为要：腰足、颈背尤当护暖，忌冷饮冰品、冒雨涉水、久居寒湿之地；冬日可温敷护阳（温灸须由专业人员操作）、足下常暖，汗出当风尤忌。',en:'keep warm, avoid cold (protect waist/feet)'},
+  taiyin:{zh:'湿土司天之年，甜腻助湿、居处须防潮：少甜腻厚味，梅雨潮湿季防霉除湿，忌贪凉卧地、久处地下室。宜健脾祛湿、衣着透气，勿久穿未干之衣。',en:'sweet-greasy that aids damp, avoid damp lodging'},
+  shaoyin:{zh:'君火司天之年，辛辣温燥与熬夜宜忌：易引心火上炎、口疮失眠。宜静心午休、咸寒清热，远烈酒与烦躁动怒，夏秋尤防心系浮火。',en:'acrid warming-dry, staying up late'},
+  shaoyang:{zh:'相火司天之年，辛辣酒类与温补过当易生燥火：宜酸凉敛火、多饮水，忌烧烤煎炸与情绪亢奋，春夏季防肝阳上扰。',en:'acrid alcohol, avoid dry-heat flare-up'},
+  yangming:{zh:'燥金司天之年，辛辣油炸与过度发汗易耗津液：宜润燥养肺、白色食物、多饮温水，忌久曝干燥环境与久咳伤肺，秋燥时节尤当护津。',en:'acrid fried, do not drain body fluid'},
+  jueyin:{zh:'风木司天之年，郁怒与当风受凉须防：大怒引动内风，直吹冷风易袭肝筋目。宜舒肝息风、避大风，调畅情志，春风起时尤当护头颈。',en:'anger and exposure to wind'}
+};
+/* HUA_NUM（运气生成数·河图数：风3/8 热2/7 雨5/10 清4/9 寒1/6）当前未参与计算，保留为参考资料 */
+const YUN_WU={甲:'土',己:'土',乙:'金',庚:'金',丙:'水',辛:'水',丁:'木',壬:'木',戊:'火',癸:'火'};
+const SI_WU={jueyin:'木',shaoyin:'火',taiyin:'土',shaoyang:'火',yangming:'金',taiyang:'水'};
+const ZQ_WU={jueyin:'木',shaoyin:'火',taiyin:'土',shaoyang:'火',yangming:'金',taiyang:'水'};
+/* 岁会判定：岁运五行须与「本宫年支」同——木运临卯、火运临午、金运临酉、水运临子、土运临四季(辰戌丑未)。仅按五行相等会把寅/巳/申/亥误判为岁会。 */
+const SUI_HUI={'木':['卯'],'火':['午'],'土':['辰','戌','丑','未'],'金':['酉'],'水':['子']};
+const isYang = g => '甲丙戊庚壬'.includes(g);
+
+const GAN=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const ZHI=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const GAN_PY=['Jia','Yi','Bing','Ding','Wu','Ji','Geng','Xin','Ren','Gui'];
+const ZHI_PY=['Zi','Chou','Yin','Mao','Chen','Si','Wu','Wei','Shen','You','Xu','Hai'];
+
+let curLang = 'zh';
+const APP_VER = 'v2.1';
+const T = o => (typeof o==='string'? o : o[curLang]);
+function esc(s){return (s==null?'':(''+s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+let lastBorn=null, lastGz=null, lastBornObj=null;
+
+/* 下拉初始化已移至脚本末尾（避免 const 暂时性死区） */
+function fillDays(){
+  const m=+document.getElementById('m').value, y=+document.getElementById('y').value;
+  const max=m===2?(y%4===0&&y%100!==0||y%400===0?29:28):[4,6,9,11].includes(m)?30:31;
+  const d=document.getElementById('d'); const old=+d.value;
+  d.innerHTML='';
+  for(let i=1;i<=max;i++){d.add(new Option(i+(curLang==='zh'?'日':''), i));}
+  d.value=Math.min(old,max);
+}
+function getGanZhi(year,month,day){
+  let y=year;
+  if(month<2||(month===2&&day<4)) y=year-1;
+  let g=(y-4)%10; if(g<0)g+=10;
+  let z=(y-4)%12; if(z<0)z+=12;
+  return GAN[g]+ZHI[z];
+}
+function gzLabel(gz){
+  const gi=GAN.indexOf(gz[0]), zi=ZHI.indexOf(gz[1]);
+  return curLang==='zh' ? gz : (GAN_PY[gi]+'-'+ZHI_PY[zi]);
+}
+
+/* ===== 十二时辰 ===== */
+const SHI=[
+  {zh:'子时',en:'Zi (23:00–01:00)'},{zh:'丑时',en:'Chou (01:00–03:00)'},
+  {zh:'寅时',en:'Yin (03:00–05:00)'},{zh:'卯时',en:'Mao (05:00–07:00)'},
+  {zh:'辰时',en:'Chen (07:00–09:00)'},{zh:'巳时',en:'Si (09:00–11:00)'},
+  {zh:'午时',en:'Wu (11:00–13:00)'},{zh:'未时',en:'Wei (13:00–15:00)'},
+  {zh:'申时',en:'Shen (15:00–17:00)'},{zh:'酉时',en:'You (17:00–19:00)'},
+  {zh:'戌时',en:'Xu (19:00–21:00)'},{zh:'亥时',en:'Hai (21:00–23:00)'}
+];
+/* 综合体质结论 */
+function computeSum(gz){
+  const gan=gz[0], zhi=gz[1];
+  const yun=YUN[gan], qi=QI[zhi];
+  let sum, sumTags;
+  if(yun.lv.zh==='太过'){
+    sum = curLang==='zh'
+      ? `先天以「${yun.e.zh}运太过」为主导：本脏（${yun.e.zh}）气偏盛，而易抑 ${SUPP[gan].zh}；又值「${T(SI_NAME[qi.stKey])}」之年，${qi.d.zh} 综合来看，您先天偏向「${yun.e.zh}旺而${SUPP[gan].zh}弱、兼${qiKeyWord(qi.stKey)}」之体。`
+      : `Inborn constitution is led by "${yun.e.en} Movement in Excess": this element (${yun.e.en}) is predominant, while ${SUPP[gan].en} is suppressed; born in a "${T(SI_NAME[qi.stKey])}" year, ${qi.d.en} Overall you tend toward "${yun.e.en} exuberant and ${SUPP[gan].en} weak, with ${qiKeyWord(qi.stKey)}".`;
+    sumTags = curLang==='zh' ? [yun.e.zh+'运太过', SUPP[gan].zh+'偏弱', T(SI_NAME[qi.stKey])] : [yun.e.en+' '+yun.lv.en, SUPP[gan].en+' weak', T(SI_NAME[qi.stKey])];
+  }else{
+    sum = curLang==='zh'
+      ? `先天以「${yun.e.zh}运不及」为主导：本脏（${yun.e.zh}，弱脏为${WEAK[gan].zh}）禀赋偏弱；又值「${T(SI_NAME[qi.stKey])}」之年，${qi.d.zh} 综合来看，您先天偏向「${WEAK[gan].zh}弱、兼${qiKeyWord(qi.stKey)}」之体，宜早养防偏。`
+      : `Inborn constitution is led by "${yun.e.en} Movement in Deficiency": this element (${yun.e.en}, weak organ ${WEAK[gan].en}) is inherently insufficient; born in a "${T(SI_NAME[qi.stKey])}" year, ${qi.d.en} Overall you tend toward "${WEAK[gan].en} weak, with ${qiKeyWord(qi.stKey)}" — best to nourish early and prevent deviation.`;
+    sumTags = curLang==='zh' ? [yun.e.zh+'运不及', WEAK[gan].zh+'偏弱', T(SI_NAME[qi.stKey])] : [yun.e.en+' '+yun.lv.en, WEAK[gan].en+' weak', T(SI_NAME[qi.stKey])];
+  }
+  return {sum, sumTags};
+}
+function qiKeyWord(stKey){
+  const m={jueyin:'风',shaoyin:'热',taiyin:'湿',shaoyang:'火',yangming:'燥',taiyang:'寒'};
+  const me={jueyin:'wind',shaoyin:'heat',taiyin:'damp',shaoyang:'fire',yangming:'dryness',taiyang:'cold'};
+  return curLang==='zh'?m[stKey]:me[stKey];
+}
+
+
+/* 弱项与需注意 */
+function computeWeak(gz){
+  const gan=gz[0], zhi=gz[1];
+  const yun=YUN[gan], qi=QI[zhi];
+  const isDef=yun.lv.zh==='不及';
+  const wk=isDef?WEAK[gan]:SUPP[gan];
+  const zhiName=T(SI_NAME[qi.stKey]);
+  let weakTitle, weakText;
+  if(isDef){
+    weakTitle = curLang==='zh' ? wk.zh+'偏弱（不及之年）' : wk.en+' weak (Deficient year)';
+    weakText = curLang==='zh'
+      ? `先天「${yun.e.zh}运不及」，本脏（${yun.e.zh}）禀赋偏弱，弱脏在<b>${wk.zh}</b>。常见：${yun.s.zh} 又值「${zhiName}」之年，${qi.d.zh} 故<b>${wk.zh}</b>更当早养、防微杜渐。`
+      : `Inborn "${yun.e.en} Movement in Deficiency": this element is inherently insufficient; the vulnerable organ is the <b>${wk.en}</b>. Common signs: ${yun.s.en} Born in a "${zhiName}" year, ${qi.d.en} — so the <b>${wk.en}</b> should be nourished early to prevent deviation.`;
+  }else{
+    weakTitle = curLang==='zh' ? wk.zh+'受抑偏弱（太过之年）' : wk.en+' suppressed (Excess year)';
+    weakText = curLang==='zh'
+      ? `先天「${yun.e.zh}运太过」，本脏偏亢，易乘克而抑<b>${wk.zh}</b>（${wk.zh}受抑偏弱）。常见：${yun.s.zh} 又值「${zhiName}」之年，${qi.d.zh} 故<b>${wk.zh}</b>宜护、勿令过伤。`
+      : `Inborn "${yun.e.en} Movement in Excess": the element is hyperactive and easily suppresses the <b>${wk.en}</b> (which becomes the weak link). Common signs: ${yun.s.en} Born in a "${zhiName}" year, ${qi.d.en} — so the <b>${wk.en}</b> should be protected from over-injury.`;
+  }
+  const tags = curLang==='zh' ? [wk.zh+(isDef?'偏弱':'受抑'), zhiName] : [wk.en+(isDef?' weak':' suppressed'), zhiName];
+  return {weakTitle, weakText, tags, organ:wk};
+}
+
+/* 先天体质标签：五运主导 + 六气（司天/在泉）叠加 */
+function computeLabel(gz){
+  const gan=gz[0], zi=QI[gz[1]];
+  let zh=YUN_LABEL[gan].zh, en=YUN_LABEL[gan].en;
+  const mz=[QI_MOD[zi.stKey].zh, QI_MOD[zi.zqKey].zh].filter((m,i,a)=>a.indexOf(m)===i);
+  for(const m of mz){ const w=m.replace('兼',''); if(!zh.includes(w)) zh=zh+m; }
+  const me=[QI_MOD[zi.stKey].en, QI_MOD[zi.zqKey].en].filter((m,i,a)=>a.indexOf(m)===i);
+  for(const m of me){ const w=m.replace('with ','').toLowerCase(); if(!en.toLowerCase().includes(w)) en=en+' '+m; }
+  return {zh,en};
+}
+
+/* 特殊年份：天符 / 岁会 / 同天符 / 同岁会 / 太乙天符 */
+function specialYear(gz){
+  const gan=gz[0], zhi=gz[1];
+  const stKey=QI[zhi].stKey, zqKey=QI[zhi].zqKey;
+  const yw=YUN_WU[gan], sw=SI_WU[stKey], zw=ZQ_WU[zqKey];
+  const yang=isYang(gan);
+  /* 岁会：须岁运五行与本宫年支对应（见 SUI_HUI），而非仅五行相等 */
+  const tf = yw===sw, sh = !!(SUI_HUI[yw] && SUI_HUI[yw].includes(zhi));
+  const b=[];
+  if(tf) b.push(curLang==='zh'?'天符年':'Tian-Fu year');
+  if(sh) b.push(curLang==='zh'?'岁会年':'Sui-Hui year');
+  /* 同天符：岁运（阳年/太过）与「在泉」之气同气；同岁会：岁运（阴年/不及）与「在泉」同气 */
+  if(yw===zw && yang) b.push(curLang==='zh'?'同天符':'Tong-Tian-Fu');
+  if(yw===zw && !yang) b.push(curLang==='zh'?'同岁会':'Tong-Sui-Hui');
+  if(tf && sh) b.push(curLang==='zh'?'太乙天符':'Tai-Yi Tian-Fu');
+  return b;
+}
+
+/* 先天体质 */
+function judge(){
+  const y=+document.getElementById('y').value, m=+document.getElementById('m').value, d=+document.getElementById('d').value, h=+document.getElementById('h').value;
+  const name=(document.getElementById('nm').value||'').trim().slice(0,20);
+  const gz=getGanZhi(y,m,d);
+  lastBorn={y,m,d,h,name}; lastBornObj={y,m,d,h,name}; lastGz=gz;
+  renderResult(gz);
+  saveHistory(y,m,d,h,name,gz,YUN[gz[0]].e.zh+' '+YUN[gz[0]].lv.zh,T(SI_NAME[QI[gz[1]].stKey]));
+}
+function renderResult(gz){
+  const y=lastBornObj.y,m=lastBornObj.m,d=lastBornObj.d,h=lastBornObj.h;
+  const gan=gz[0], zhi=gz[1];
+  const yun=YUN[gan], qi=QI[zhi];
+  const U=UI[curLang];
+
+  let yunT = yun.lv.zh==='不及'
+      ? yun.t[curLang].replace('_body_', WEAK[gan][curLang])
+      : yun.t[curLang].replace('_body_', SUPP[gan][curLang]);
+
+  const sumObj = computeSum(gz);
+  const weakObj = computeWeak(gz);
+
+  document.getElementById('gz').textContent=gzLabel(gz);
+  const shiName = T(SHI[h]);
+  document.getElementById('gzEn').textContent = curLang==='zh'
+    ? `出生：${y}年${m}月${d}日 ${shiName} ｜ 干支纪年：${gz}年（以立春约2月4日为界）`
+    : `Born: ${y}-${m}-${d} ${shiName} ｜ Stem-Branch year: ${gzLabel(gz)} (Start-of-Spring boundary)`;
+  document.getElementById('tags').innerHTML=`<span class="tag">${yun.e[curLang]} ${yun.lv[curLang]}</span><span class="tag">${T(SI_NAME[qi.stKey])}</span>`;
+  const labelObj=computeLabel(gz);
+  const spR=specialYear(gz);
+  let lb=`<div class="lt">${U.labelTitle}</div><div class="ltag">${labelObj[curLang]}</div><div style="font-size:13px;color:var(--muted);margin-top:6px">标签＝五运主导 ＋ 当年六气偏向（司天·在泉分主上下半年）</div>`;
+  if(spR.length){ lb+=`<div class="badge">${spR.join('</div><div class="badge">')}</div>`; }
+  document.getElementById('labelBox').innerHTML=lb;
+  document.getElementById('yunText').textContent=yunT+' '+yun.s[curLang];
+  document.getElementById('qiText').textContent=(curLang==='zh'?`本年「${T(SI_NAME[qi.stKey])}司天，${T(SI_NAME[qi.zqKey])}在泉」。`:`This year "${T(SI_NAME[qi.stKey])} supervising heaven, ${T(SI_NAME[qi.zqKey])} at the spring". `)+qi.d[curLang];
+  document.getElementById('sumText').textContent=sumObj.sum;
+  document.getElementById('sumTags').innerHTML=sumObj.sumTags.map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('weakBox').innerHTML=`<div class="row-title">${weakObj.weakTitle}</div><p>${weakObj.weakText}</p>`;
+  document.getElementById('tips').textContent=yun.tips[curLang]+'　'+yearDietFocus(zhi);
+  document.getElementById('avoidBox').innerHTML=`<p><b style="color:var(--orange)">${curLang==='zh'?'忌：':'Avoid: '}</b>${AVOID[gan][curLang]}；${AVOID_QI[qi.stKey][curLang]}</p>`;
+  document.getElementById('note').textContent=U.note;
+  rxMode='main'; renderRecipe();
+
+  document.getElementById('result').style.display='block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+
+/* 语言切换 */
+function toggleLang(){
+  curLang = curLang==='zh' ? 'en' : 'zh';
+  const btn=document.getElementById('langBtn'); if(btn) btn.textContent = curLang==='zh' ? 'EN' : '中';
+  applyLang();
+}
+function applyLang(){
+  const U=UI[curLang];
+  document.documentElement.lang = curLang==='zh' ? 'zh-CN' : 'en';
+  ['seal','title','sub','quote','warn','inputLabel','btn','sec1','sec2','sec3','sec4','sec5','sec6','sec7','note','histTitle','clear','reportBtn','disc','footer'].forEach(id=>{
+    const el=document.getElementById('ui_'+id); if(el) el.innerHTML=U[id];
+  });
+  document.getElementById('ui_disc').innerHTML=U.disc;
+  document.getElementById('btnSave').textContent=U.btnSave;
+  document.getElementById('btnCopy').textContent=U.btnCopy;
+  document.getElementById('btnShare').textContent=U.btnShare;
+  document.getElementById('btnClose').textContent=U.btnClose;
+  const y=document.getElementById('y'),m=document.getElementById('m'),d=document.getElementById('d');
+  const yv=+y.value, mv=+m.value, dv=+d.value;
+  y.innerHTML=''; for(let i=new Date().getFullYear();i>=1920;i--){y.add(new Option(i+(curLang==='zh'?'年':''), i));} y.value=yv;
+  m.innerHTML=''; for(let i=1;i<=12;i++){m.add(new Option(i+(curLang==='zh'?'月':''), i));} m.value=mv;
+  fillDays(); d.value=dv;
+  const hh=document.getElementById('h');
+  const hv = hh.value ? +hh.value : 4;
+  hh.innerHTML='';
+  SHI.forEach((s,i)=>{hh.add(new Option(T(s), i));});
+  hh.value=hv;
+  const tipEl=document.getElementById('ui_timeTip'); if(tipEl) tipEl.textContent=U.inputTime;
+  document.getElementById('gzEn').textContent='';
+  if(lastBorn) renderResult(getGanZhi(lastBorn.y,lastBorn.m,lastBorn.d));
+  if(document.getElementById('reportModal').classList.contains('show')) openReport();
+}
+
+/* 本年饮食侧重：取司天/在泉之食药性味与宜食，融入饮食建议（不另立运气篇幅） */
+function yearDietFocus(zhi){
+  const qi=QI[zhi];
+  const st=SI_TIAN[qi.stKey], zq=ZAI_QUAN[qi.zqKey];
+  const L=curLang;
+  return (L==='zh'
+    ? `本年气候偏「${T(SI_NAME[qi.stKey])}·${T(SI_NAME[qi.zqKey])}」，饮食可侧重「${st.wei.zh}·${zq.wei.zh}」之性，宜常食：${st.food.zh}、${zq.food.zh}。`
+    : `This year's climate leans toward "${T(SI_NAME[qi.stKey])} · ${T(SI_NAME[qi.zqKey])}"; favor a "${st.wei[L]} · ${zq.wei[L]}" nature, with foods such as ${st.food[L]}, ${zq.food[L]}.`);
+}
+
+/* ===== 图文食疗方渲染 ===== */
+let rxMode='main';   // 'main' 主方（五运） | 'qi' 兼调方（六气）
+function curRecipe(){
+  if(!lastGz) return null;
+  return rxMode==='qi' ? QI_RECIPE[QI[lastGz[1]].stKey] : RECIPES[lastGz[0]];
+}
+function yearAddOn(zhi){
+  const qi=QI[zhi], st=SI_TIAN[qi.stKey];
+  return curLang==='zh'
+    ? `本年属「${T(SI_NAME[qi.stKey])}」之年，方中可酌加「${st.wei.zh}」之品：${st.food.zh}，以顺时气。`
+    : `This year leans "${T(SI_NAME[qi.stKey])}"; you may add ${st.wei[curLang].toLowerCase()}-natured items such as ${st.food[curLang]} to follow the seasonal qi.`;
+}
+function rxSectionHtml(R,illKey){
+  const U=UI[curLang];
+  const ing=R.ing.map(x=>`<li>${esc(x)}</li>`).join('');
+  const stp=R.steps.map(x=>`<li>${esc(x)}</li>`).join('');
+  const isQi=rxMode==='qi';
+  const other=isQi?RECIPES[lastGz[0]]:QI_RECIPE[QI[lastGz[1]].stKey];
+  const photo=rxPhoto(illKey);
+  return `<div class="rx-main">
+    ${photo?photo:`<div class="rx-fig">${rxIll(illKey)}</div>`}
+    <div class="rx-fig-hold">
+      <span class="rx-badge">${isQi?(curLang==='zh'?'六气兼调方':'Six-Qi recipe'):(curLang==='zh'?'五运主方':'Five-Movement recipe')}</span>
+      <span class="rx-badge alt">${esc(T(SI_NAME[QI[lastGz[1]].stKey]))}</span>
+    </div>
+    <div class="rx-body">
+      <div class="rx-name">${esc(R.name)}</div>
+      <div class="rx-effect">${esc(R.effect)}</div>
+      <div class="rx-desc">${esc(R.desc)}</div>
+      <div class="rx-h">${U.rxIng}</div>
+      <ul class="rx-list">${ing}</ul>
+      <div class="rx-h">${U.rxStep}</div>
+      <ol class="rx-steps">${stp}</ol>
+      <div class="rx-tip"><b>${U.rxTip}：</b>${esc(R.tip)}<br><b>${U.rxYearTitle}：</b>${esc(yearAddOn(lastGz[1]))}</div>
+      <div class="rx-warn">⚠ ${U.rxWarn}：${esc(R.warn)}</div>
+      <div class="rx-actions">
+        <button class="rx-btn" onclick="copyRecipe()">${U.rxCopy}</button>
+        <button class="rx-btn solid" onclick="saveRecipeImg()">${U.rxSave}</button>
+      </div>
+      <div class="rx-alt" onclick="toggleRecipe()">
+        <div class="rx-thumb">${rxThumb(other.ill)}</div>
+        <div class="rx-alt-t"><div class="rx-alt-l">${isQi?U.rxBack:U.rxMore}</div><div class="rx-alt-n">${esc(other.name)}</div></div>
+        <div class="rx-alt-g">${isQi?'↩':'›'}</div>
+      </div>
+    </div>
+  </div>`;
+}
+function renderRecipe(){
+  const box=document.getElementById('rxBox'); if(!box) return;
+  const R=curRecipe(); if(!R){box.innerHTML='';return;}
+  box.innerHTML=rxSectionHtml(R,R.ill);
+}
+function toggleRecipe(){ rxMode = rxMode==='qi'?'main':'qi'; renderRecipe(); }
+function recipePlainText(){
+  const R=curRecipe(); if(!R) return '';
+  const U=UI[curLang];
+  const L=[`【${R.name}】${R.effect}`,`${U.rxMatch}：${R.match}`,R.desc,`\n${U.rxIng}：`,...R.ing.map((x,i)=>`${i+1}. ${x}`),
+    `\n${U.rxStep}：`,...R.steps.map((x,i)=>`${i+1}. ${x}`),
+    `\n${U.rxTip}：${R.tip}`,`${U.rxYearTitle}：${yearAddOn(lastGz[1])}`,`⚠ ${U.rxWarn}：${R.warn}`];
+  return L.join('\n');
+}
+function copyRecipe(){
+  if(!curRecipe()){toast('请先辨识体质');return;}
+  copyText(recipePlainText());
+  setTimeout(()=>toast(UI[curLang].rxCopied),1200);
+}
+/* 食疗方存为图片：直接用 canvas 绘制（不依赖 foreignObject，兼容性最好） */
+function saveRecipeImg(){
+  if(!curRecipe()){toast('请先辨识体质');return;}
+  const R=curRecipe();
+  const F='"PingFang SC","Microsoft YaHei",sans-serif';
+  const C={bg:'#F7F2E7',card:'#FFFDF8',green:'#2F5D34',greenD:'#234A28',orange:'#C26A3C',ink:'#33312B',muted:'#6F6657',sand:'#EFE3D0',line:'#E0D2BA'};
+  const W=750, pad=40, innerW=W-pad*2;
+  const c=document.createElement('canvas'); const ctx=c.getContext('2d');
+  const img=new Image();
+  const photoSrc=rxPhotoDrawSrc(R.ill);
+  const isPhoto=!!photoSrc;
+  // 按图片实际宽高计算比例（不同来源图比例可能不同），SVG 固定 280/240
+  const imgRatio=isPhoto?rxPhotoRatio(R.ill):280/240;
+  img.onload=()=>{
+    const ops=[]; let y=pad;
+    const wrap=(text,font,maxW)=>{ctx.font=font;const L=[];let line='';
+      for(const ch of (text||'')){const t=line+ch;if(ctx.measureText(t).width>maxW){if(line)L.push(line);line=ch;}else line=t;}
+      if(line)L.push(line);return L;};
+    const push=(type,text,font,lineH,color)=>{wrap(text,font,innerW).forEach(ln=>{ops.push({t:type,text:ln,y,font,color});y+=lineH;});};
+    const figW=innerW, figH=Math.round(figW/imgRatio);   // 框高按图片实际比例贴合
+    ops.push({t:'fig',y,w:figW,h:figH,photo:isPhoto});
+    y+=figH+6;
+    push('name',R.name,'bold 36px '+F,50,C.greenD);
+    push('eff',R.effect,'bold 26px '+F,38,C.orange);
+    push('match',(curLang==='zh'?'五运六气配伍依据：':'Matched: ')+R.match,'22px '+F,32,C.muted);
+    y+=8;
+    const U=UI[curLang];
+    push('h',U.rxIng,'bold 26px '+F,38,C.green);
+    R.ing.forEach(x=>push('li','· '+x,'25px '+F,38,C.ink));
+    y+=6;
+    push('h',U.rxStep,'bold 26px '+F,38,C.green);
+    R.steps.forEach((x,i)=>{
+      const lines=wrap(x,'25px '+F,innerW-34);
+      lines.forEach((ln,j)=>{ ops.push({t:j===0?'step0':'stepc',text:ln,y,num:i+1}); y+=38; });
+    });
+    y+=6;
+    push('h',U.rxTip,'bold 26px '+F,38,C.green);
+    push('p',R.tip,'25px '+F,38,C.ink);
+    push('p',U.rxYearTitle+'：'+yearAddOn(lastGz[1]),'25px '+F,38,C.ink);
+    y+=4;
+    push('warn','⚠ '+U.rxWarn+'：'+R.warn,'24px '+F,36,C.orange);
+    y+=10;
+    push('foot','依据五运六气先天禀赋推演 · 仅供养生参考，不作诊疗依据','22px '+F,32,C.muted);
+    y+=pad;
+    const H=y;
+    c.width=W; c.height=H;
+    ctx.fillStyle=C.bg; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=C.card; roundRect(ctx,pad*0.45,pad*0.45,innerW+pad*0.9,H-pad,20); ctx.fill();
+    for(const o of ops){
+      if(o.t==='fig'){ ctx.fillStyle='#F6EEE1'; roundRect(ctx,pad,o.y,o.w,o.h,14); ctx.fill();
+        if(o.photo){ const iw=img.naturalWidth, ih=img.naturalHeight;
+          // 框高已按图片真实比例计算，直接等比铺满（不变形、无留白）
+          const sc=o.w/iw, dw=o.w, dh=ih*sc;
+          ctx.save(); roundRect(ctx,pad,o.y,o.w,o.h,14); ctx.clip();
+          ctx.drawImage(img,pad,o.y,dw,dh); ctx.restore();
+        } else { ctx.drawImage(img,pad,o.y,o.w,o.h); }
+        continue; }
+      ctx.font=o.font; ctx.textAlign='left'; ctx.textBaseline='top'; ctx.fillStyle=o.color;
+      if(o.t==='name'||o.t==='eff'){
+        ctx.fillStyle=o.color; ctx.fillText(o.text,pad,o.y);
+      } else if(o.t==='h'){
+        ctx.fillStyle=C.orange; ctx.fillRect(pad,o.y+4,7,26); ctx.fillStyle=C.green; ctx.fillText(o.text,pad+16,o.y);
+      } else if(o.t==='step0'||o.t==='stepc'){
+        if(o.t==='step0'){ ctx.fillStyle=C.green; ctx.font='bold 24px '+F; ctx.fillText(o.num+'.',pad,o.y+1); }
+        ctx.fillStyle=C.ink; ctx.font='25px '+F; ctx.fillText(o.text,pad+34,o.y);
+      } else if(o.t==='warn'){
+        ctx.fillStyle='#FBF1E8'; roundRect(ctx,pad,o.y-6,innerW,Math.round(ctx.measureText(o.text).width/innerW)*36+22,10); ctx.fill();
+        ctx.fillStyle=C.orange; ctx.fillText(o.text,pad+12,o.y+4);
+      } else {
+        ctx.fillStyle=o.color; ctx.fillText(o.text,pad,o.y);
+      }
+    }
+    try{
+      const a=document.createElement('a');
+      a.href=c.toDataURL('image/png');
+      a.download=R.name+'.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast('已保存：'+R.name+'.png');
+    }catch(e){ toast('当前环境不支持保存图片，请改用「复制此方」'); }
+  };
+  img.onerror=()=>{ copyRecipe(); };
+  img.src=photoSrc||('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(rxIll(R.ill)));
+}
+
+/* ===== 报告（可转发）===== */
+function getReportData(gz){
+  const y=lastBornObj.y,m=lastBornObj.m,d=lastBornObj.d;
+  const gan=gz[0], zhi=gz[1];
+  const yun=YUN[gan], qi=QI[zhi];
+  const U=UI[curLang];
+  const sumObj=computeSum(gz), weakObj=computeWeak(gz);
+  const labelObj=computeLabel(gz);
+  const avoidText = AVOID[gan][curLang]+'；'+AVOID_QI[qi.stKey][curLang];
+  const isDef = yun.lv.zh==='不及';
+  const organ=weakObj.organ[curLang];
+  const conclNote = curLang==='zh'
+    ? `注解：您出生年属「${yun.e.zh}运${yun.lv.zh}」，意思是${yun.e.zh}这个系统先天${(isDef?'偏弱、更需要养护':'偏旺、容易压制别处')}。这只是倾向，不是定数——饮食作息调得好，完全可以改善。`
+    : `Note: your birth year belongs to "${yun.e.en} Movement ${yun.lv.en}", meaning this system is inborn ${(isDef?'weaker and needs more care':'predominant and may suppress others')}. This is only a tendency, not fixed — good diet and habits can improve it.`;
+  const weakNote = curLang==='zh'
+    ? `注解：最该留意的是「${organ}」。先天偏弱或受抑，平时少熬夜、少过劳，换季与感冒高发时多护着它，有不适早调理。`
+    : `Note: pay most attention to the "${organ}". Inborn weak or suppressed — avoid staying up late and overwork, protect it during season changes and cold/flu season, and regulate early if discomfort arises.`;
+  const name = (lastBornObj && lastBornObj.name) ? lastBornObj.name : '';
+  const safeName = esc(name);
+  const R=RECIPES[gan];
+  const rxLine = curLang==='zh'
+    ? `${R.name}——${R.effect}。食材：${R.ing.join('、')}。做法：${R.steps.join('')}要点：${R.tip}`
+    : `${R.name} — ${R.effect}. Ingredients: ${R.ing.join('; ')}. Method: ${R.steps.join(' ')} Key points: ${R.tip}`;
+  const birthLine = (curLang==='zh'
+      ? `出生：${y}年${m}月${d}日 ${T(SHI[lastBornObj.h])} ｜ 干支纪年：${gz}年（以立春约2月4日为界）`
+      : `Born: ${y}-${m}-${d} ${T(SHI[lastBornObj.h])} ｜ Stem-Branch year: ${gzLabel(gz)} (Start-of-Spring boundary)`)
+    + (name?` ｜ 客户：${safeName}`:'');
+  return {
+    clinic:U.seal, title:U.rptTitle, sub:U.rptSub,
+    birthLine, name,
+    tags:[yun.e[curLang]+' '+yun.lv[curLang], weakObj.tags[0], weakObj.tags[1]],
+    labelTitle:U.rLabel, label:labelObj[curLang],
+    conclTitle:U.rConcl, concl:sumObj.sum, conclNote,
+    weakTitle:U.rWeak, weakText:weakObj.weakText, weakNote,
+    careTitle:U.rCare, care:yun.tips[curLang]+'　'+yearDietFocus(zhi),
+    rxTitle:(curLang==='zh'?'四、图文食疗方':'IV. Illustrated food-therapy recipe'), rx:R, rxLine,
+    avoidTitle:U.rAvoid, avoid:avoidText,
+    contactTitle:U.rContact, contact:U.rContactNote,
+    disc:U.rDisc
+  };
+}
+function openReport(){
+  if(!lastGz){toast('请先辨识体质');return;}
+  const D=getReportData(lastGz);
+  const tagsHtml=D.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('rptCard').innerHTML=`
+    <div class="rpt-head">
+      <div class="rpt-seal">${D.clinic}</div>
+      <div class="rpt-title">${D.title}</div>
+      <div class="rpt-sub">${D.sub}</div>
+    </div>
+    <div class="rpt-birth">${D.birthLine}</div>
+    <div class="rpt-tags">${tagsHtml}</div>
+    <div class="rpt-sec"><h4>${D.labelTitle}</h4><p class="rpt-label">${D.label}</p></div>
+    <div class="rpt-sec"><h4>${D.conclTitle}</h4><p>${D.concl}</p><div class="rpt-note">${D.conclNote}</div></div>
+    <div class="rpt-sec weak"><h4>${D.weakTitle}</h4><p>${D.weakText}</p><div class="rpt-note">${D.weakNote}</div></div>
+    <div class="rpt-sec"><h4>${D.careTitle}</h4><p>${D.care}</p></div>
+    <div class="rpt-sec"><h4>${D.rxTitle}</h4>
+      <div class="rpt-recipe">
+        ${rxPhotoSrc(D.rx.ill)?`<div class="rfig photo wide"><img src="${rxPhotoSrc(D.rx.ill)}" alt="${esc(D.rx.name)} 实拍图"></div>`:
+        `<div class="rpt-rx-row">
+          <div class="rfig">${rxIll(D.rx.ill)}</div>
+          <div class="rbody">
+            <div class="rname">${esc(D.rx.name)}</div>
+            <div class="reff">${esc(D.rx.effect)}</div>
+          </div>
+        </div>`}
+        <div class="rbody rbody-wide">
+          <div class="rname">${esc(D.rx.name)}</div>
+          <div class="reff">${esc(D.rx.effect)}</div>
+          <div class="rline"><b>${UI[curLang].rxIng}：</b>${esc(D.rx.ing.join('；'))}</div>
+          <div class="rline"><b>${UI[curLang].rxStep}：</b>${esc(D.rx.steps.join(' '))}</div>
+          <div class="rline"><b>${UI[curLang].rxTip}：</b>${esc(D.rx.tip)}</div>
+          <div class="rline" style="color:#C26A3C">⚠ ${esc(D.rx.warn)}</div>
+        </div>
+      </div>
+    </div>
+    <div class="rpt-sec weak"><h4>${D.avoidTitle}</h4><p>${D.avoid}</p></div>
+    <div class="rpt-box">
+      <div class="rt">${D.contactTitle}</div>
+      <div class="rp">416 800 3978</div>
+      <div class="rn">到院面诊辨证后调理（本工具不开方）</div>
+    </div>
+    <div class="rpt-disc">${D.disc}</div>`;
+  document.getElementById('rptImgBox').innerHTML='';
+  document.getElementById('rptHint').textContent='';
+  document.getElementById('reportModal').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeReport(){
+  document.getElementById('reportModal').classList.remove('show');
+  document.body.style.overflow='';
+}
+
+/* 生成分享图（离屏 canvas，无需联网/第三方库）*/
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function wrapText(ctx,text,font,maxW){
+  ctx.font=font;
+  const lines=[]; let line='';
+  for(const ch of (text||'')){
+    if(ch==='\n'){lines.push(line);line='';continue;}
+    const t=line+ch;
+    if(ctx.measureText(t).width>maxW){ if(line) lines.push(line); line=ch; }else line=t;
+  }
+  if(line)lines.push(line);
+  return lines;
+}
+function drawPills(ctx,tags,x,y,maxW,font,fg,bg){
+  ctx.font=font;ctx.textBaseline='middle';ctx.textAlign='center';
+  let cx=x,cy=y;const padX=18,h=46,gap=14;
+  for(const t of tags){const w=ctx.measureText(t).width+padX*2;
+    if(cx+w>maxW+2){cx=x;cy+=h+gap;}
+    roundRect(ctx,cx,cy,w,h,23);ctx.fillStyle=bg;ctx.fill();
+    ctx.fillStyle=fg;ctx.fillText(t,cx+w/2,cy+h/2+1);cx+=w+gap;}
+  return cy+h;
+}
+function saveReport(){
+  if(!lastGz){toast('请先辨识体质');return;}
+  const _raw=getReportData(lastGz);
+  const _strip=s=>(s==null?'':(''+s)).replace(/<[^>]+>/g,'');
+  const D={tags:_raw.tags, name:_raw.name};
+  for(const k in _raw){ if(k!=='tags' && k!=='name' && k!=='rx') D[k]=_strip(_raw[k]); }
+  const RX=_raw.rx;
+  const rxPhotoSrc_=rxPhotoDrawSrc(RX.ill);
+  const rxBake=(()=>{ // 将食疗方插画预先栅格化，便于 canvas 绘制（SVG 或实拍图）
+    if(rxPhotoSrc_){
+      const im=new Image();
+      // 按图片实际宽高计算比例（各来源图比例可能不同）
+      return { img:im, src:rxPhotoSrc_, ratio:rxPhotoRatio(RX.ill) };
+    }
+    const svg=rxIll(RX.ill).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');
+    return {img:new Image(), src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg), ratio:280/240};
+  })();
+  const W=750, pad=44, innerW=W-pad*2;
+  const F='"PingFang SC","Microsoft YaHei",sans-serif';
+  const C={bg:'#F7F2E7',card:'#FFFDF8',green:'#2F5D34',greenD:'#234A28',orange:'#C26A3C',ink:'#33312B',muted:'#6F6657',sand:'#EFE3D0',line:'#E0D2BA'};
+  const c=document.createElement('canvas'); const ctx=c.getContext('2d');
+  const ops=[]; let y=pad;
+  const add=(o)=>ops.push(o);
+  // 逐行推进 y：每行单独占位，避免多行文字重叠
+  const pushWrap=(type,text,font,maxW,lineH)=>{
+    const L=wrapText(ctx,text,font,maxW);
+    L.forEach(ln=>{add({t:type,text:ln,y}); y+=lineH;});
+  };
+  pushWrap('ctitle',D.title,'bold 44px '+F,innerW,60); y+=8;
+  pushWrap('csub',D.sub,'24px '+F,innerW,34); y+=8;
+  if(D.name){ add({t:'cname',text:D.name,y}); y+=42; }
+  add({t:'cline',y}); y+=24;
+  pushWrap('cp',D.birthLine,'28px '+F,innerW,42); y+=10;
+  add({t:'cpills',tags:D.tags,y}); y+=64;
+  pushWrap('clabel',D.label,'bold 34px '+F,innerW,48); y+=22;
+  function section(head,body){
+    add({t:'ch',text:head,y}); y+=54;
+    pushWrap('cp',body,'28px '+F,innerW,42); y+=20;
+  }
+  section(D.conclTitle,D.concl);
+  section(D.weakTitle,D.weakText);
+  section(D.careTitle,D.care);
+  /* —— 食疗方图卡 —— */
+  add({t:'ch',text:D.rxTitle,y}); y+=54;
+  /* 实拍图：横向铺满整行（按实际比例贴合）；SVG：左侧小图 + 右侧文字 */
+  const isPhotoRx=!!rxPhotoSrc_;
+  if(isPhotoRx){
+    const figW=innerW, figH=Math.round(figW/rxBake.ratio);
+    add({t:'rfig',src:rxBake.src,y,w:figW,h:figH,x:pad});
+    y+=figH+12;
+    pushWrap('rname',RX.name,'bold 32px '+F,innerW,44);
+    pushWrap('reff',RX.effect,'bold 24px '+F,innerW,34);
+    pushWrap('rmatch',(curLang==='zh'?'配伍依据：':'Matched: ')+RX.match,'21px '+F,innerW,30);
+    y+=8;
+  } else {
+    const figW=190, figH=Math.round(figW/rxBake.ratio);
+    const rxTextX=pad+figW+18, rxTextW=innerW-figW-18;
+    add({t:'rfig',src:rxBake.src,y,w:figW,h:figH,x:pad});
+    (function(){
+      let ty=y+8;
+      const push=(type,text,font,lh)=>{ const L=wrapText(ctx,text,font,rxTextW);
+        L.forEach(ln=>{add({t:type,text:ln,y:ty,x:rxTextX});ty+=lh;}); };
+      push('rname',RX.name,'bold 28px '+F,38);
+      push('reff',RX.effect,'bold 22px '+F,32);
+      push('rmatch',(curLang==='zh'?'配伍依据：':'Matched: ')+RX.match,'20px '+F,28);
+    })();
+    y+=figH+18;
+  }
+  pushWrap('cp',UI[curLang].rxIng+'：'+RX.ing.join('；'),'24px '+F,innerW,36);
+  pushWrap('cp',UI[curLang].rxStep+'：'+RX.steps.join(' '),'24px '+F,innerW,36);
+  pushWrap('cp',UI[curLang].rxTip+'：'+RX.tip,'24px '+F,innerW,36);
+  pushWrap('cpw','⚠ '+RX.warn,'24px '+F,innerW,36); y+=12;
+  section(D.avoidTitle,D.avoid);
+  const cb=wrapText(ctx,D.contact,'bold 30px '+F,innerW-36);
+  const cbH=cb.length*44+52;
+  add({t:'cbox',title:D.contactTitle,lines:cb,h:cbH,y}); y+=cbH+20;
+  pushWrap('cd',D.disc,'22px '+F,innerW,32); y+=10;
+  add({t:'cver',text:'先天体质辨识 · 版本 '+APP_VER,y}); y+=26;
+  y+=pad;
+  c.width=W; c.height=y;
+  ctx.fillStyle=C.bg; ctx.fillRect(0,0,W,y);
+  ctx.fillStyle=C.card; roundRect(ctx,pad*0.5,pad*0.5,innerW+pad, y-pad, 20); ctx.fill();
+  for(const o of ops){
+    if(o.t==='ctitle'){ctx.font='bold 44px '+F;ctx.fillStyle=C.greenD;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.text,W/2,o.y+30);}
+    else if(o.t==='csub'){ctx.font='24px '+F;ctx.fillStyle=C.muted;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.text,W/2,o.y+17);}
+    else if(o.t==='cname'){ctx.font='bold 26px '+F;ctx.fillStyle=C.orange;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('客户：'+o.text,W/2,o.y+20);}
+    else if(o.t==='cline'){ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(pad,o.y);ctx.lineTo(W-pad,o.y);ctx.stroke();}
+    else if(o.t==='cp'){ctx.font='28px '+F;ctx.fillStyle=C.ink;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.text,pad,o.y);}
+    else if(o.t==='rfig'){const fx=o.x!=null?o.x:pad;ctx.fillStyle='#F4EAD8';roundRect(ctx,fx,o.y,o.w,o.h,12);ctx.fill();
+        if(rxBake.img.complete && rxBake.img.naturalWidth){
+          const iw=rxBake.img.naturalWidth, ih=rxBake.img.naturalHeight;
+          if(rxPhotoSrc_){ // 实拍图：等比缩放完整显示（contain），不变形
+            const sc=o.w/iw, dw=o.w, dh=ih*sc;
+            ctx.save(); roundRect(ctx,fx,o.y,o.w,o.h,12); ctx.clip();
+            ctx.fillStyle='#EFE7D8'; ctx.fillRect(fx,o.y,o.w,o.h);
+            ctx.drawImage(rxBake.img,fx,o.y,dw,dh); ctx.restore();
+          } else {
+            ctx.drawImage(rxBake.img,fx,o.y,o.w,o.h);
+          }
+        }
+        else{ctx.strokeStyle=C.line;ctx.lineWidth=2;roundRect(ctx,fx,o.y,o.w,o.h,12);ctx.stroke();}}
+    else if(o.t==='rname'){ctx.font='bold 30px '+F;ctx.fillStyle=C.greenD;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.text,o.x!=null?o.x:pad,o.y);}
+    else if(o.t==='reff'){ctx.font='bold 24px '+F;ctx.fillStyle=C.orange;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.text,o.x!=null?o.x:pad,o.y);}
+    else if(o.t==='rmatch'){ctx.font='21px '+F;ctx.fillStyle=C.muted;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.text,o.x!=null?o.x:pad,o.y);}
+    else if(o.t==='cpw'){ctx.font='24px '+F;ctx.fillStyle=C.orange;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.text,pad,o.y);}
+    else if(o.t==='ch'){ctx.font='bold 31px '+F;ctx.textBaseline='top';ctx.fillStyle=C.orange;ctx.fillRect(pad,o.y+4,8,30);ctx.fillStyle=C.greenD;ctx.fillText(o.text,pad+18,o.y);}
+    else if(o.t==='cpills'){drawPills(ctx,o.tags,pad,o.y,innerW,'26px '+F,C.green,'#EAF0EA');}
+    else if(o.t==='clabel'){ctx.font='bold 34px '+F;ctx.fillStyle=C.greenD;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.text,W/2,o.y+24);}
+    else if(o.t==='cbox'){ctx.fillStyle='#FBF1E8';roundRect(ctx,pad,o.y,innerW,o.h,14);ctx.fill();
+        ctx.strokeStyle=C.orange;ctx.lineWidth=2;roundRect(ctx,pad,o.y,innerW,o.h,14);ctx.stroke();
+        ctx.font='bold 27px '+F;ctx.fillStyle=C.greenD;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.title,pad+18,o.y+14);
+        ctx.font='bold 30px '+F;ctx.fillStyle=C.orange;o.lines.forEach((ln,i)=>ctx.fillText(ln,pad+18,o.y+50+i*44));}
+    else if(o.t==='cd'){ctx.font='22px '+F;ctx.fillStyle=C.muted;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.text,pad,o.y);}
+    else if(o.t==='cver'){ctx.font='20px '+F;ctx.fillStyle=C.muted;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.text,W/2,o.y+13);}
+  }
+  /* 直接下载为 PNG（文件名含客户姓名/编号）；食疗方插画未就绪时延后一拍再绘 */
+  const _dl=()=>{
+    try{
+      const a=document.createElement('a');
+      a.href=c.toDataURL('image/png');
+      const fname=(D.name? D.name+'_':'')+'先天体质报告.png';
+      a.download=fname; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast('报告图片已保存：'+fname);
+    }catch(e){ toast('当前环境不支持保存图片，请改用「复制文字」'); }
+  };
+  const _paintRx=()=>{ for(const o of ops){ if(o.t==='rfig' && rxBake.img.naturalWidth){
+      const fx=o.x!=null?o.x:pad; ctx.fillStyle='#F4EAD8'; roundRect(ctx,fx,o.y,o.w,o.h,12); ctx.fill();
+      if(rxPhotoSrc_){ const iw=rxBake.img.naturalWidth, ih=rxBake.img.naturalHeight;
+        const sc=o.w/iw, dw=o.w, dh=ih*sc;
+        ctx.save(); roundRect(ctx,fx,o.y,o.w,o.h,12); ctx.clip();
+        ctx.fillStyle='#EFE7D8'; ctx.fillRect(fx,o.y,o.w,o.h);
+        ctx.drawImage(rxBake.img,fx,o.y,dw,dh); ctx.restore();
+      } else { ctx.drawImage(rxBake.img,fx,o.y,o.w,o.h); } } } };
+  if(rxBake.img.complete && rxBake.img.naturalWidth){ _dl(); }
+  else{
+    let done=false;
+    const fin=()=>{ if(done) return; done=true; _paintRx(); _dl(); };
+    rxBake.img.onload=fin; rxBake.img.onerror=fin;
+    setTimeout(fin,900);
+    rxBake.img.src=rxBake.src;
+  }
+}
+
+/* 复制文字 / 分享 */
+function copyReport(){
+  if(!lastGz){toast('请先辨识体质');return;}
+  const D=getReportData(lastGz);
+  const txt=`${D.clinic}\n${D.title}\n${D.birthLine}\n\n${D.labelTitle}\n${D.label}\n\n${D.conclTitle}\n${D.concl}\n${D.conclNote}\n\n${D.weakTitle}\n${D.weakText}\n${D.weakNote}\n\n${D.careTitle}\n${D.care}\n\n${D.rxTitle}\n${D.rxLine}\n⚠ ${D.rx.warn}\n\n${D.avoidTitle}\n${D.avoid}\n\n${D.contactTitle}\n${D.contact}\n\n${D.disc}`;
+  copyText(txt);
+}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(()=>toast(UI[curLang].toastCopy)).catch(()=>fallbackCopy(t));
+  }else fallbackCopy(t);
+}
+function fallbackCopy(t){
+  const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,ta.value.length);
+  try{document.execCommand('copy');toast(UI[curLang].toastCopy);}catch(e){toast('请长按文字选择复制');}
+  document.body.removeChild(ta);
+}
+function shareReport(){
+  if(!lastGz){toast('请先辨识体质');return;}
+  const D=getReportData(lastGz);
+  const txt=`${D.clinic} · ${D.title}\n${D.birthLine}\n${D.labelTitle}\n${D.label}\n\n${D.conclTitle}\n${D.concl}\n${D.conclNote}\n\n${D.weakTitle}\n${D.weakText}\n${D.weakNote}\n\n${D.careTitle}\n${D.care}\n\n${D.rxTitle}\n${D.rxLine}\n⚠ ${D.rx.warn}\n\n${D.avoidTitle}\n${D.avoid}\n\n${D.contactTitle}\n${D.contact}\n\n${D.disc}`;
+  if(navigator.share){navigator.share({title:D.title,text:txt}).catch(()=>{});}
+  else {copyReport();toast(UI[curLang].toastNoShare);}
+}
+
+/* Toast */
+let _toastTimer=null;
+function toast(msg){
+  const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(_toastTimer); _toastTimer=setTimeout(()=>el.classList.remove('show'),2200);
+}
+
+/* 历史 */
+function saveHistory(y,m,d,h,name,gz,yun,qi){
+  let list=JSON.parse(lsGet('tizhi_his')||'[]');
+  list.unshift({y,m,d,h,name,gz,yun,qi}); list=list.slice(0,8);
+  lsSet('tizhi_his',JSON.stringify(list)); renderHistory();
+}
+/* 兼容新旧历史格式：gz 以「庚午」式双字串存储；早期版本 gz 误存为时辰序号、真实干支落在 yun 字段 */
+function getHistGz(x){
+  const g = x.gz;
+  if(typeof g==='string' && g.length>=2 && GAN.includes(g[0]) && ZHI.includes(g[1])) return g;
+  if(Array.isArray(g) && g.length===2 && GAN.includes(g[0]) && ZHI.includes(g[1])) return g[0]+g[1];
+  if(typeof x.yun==='string' && x.yun.length>=2 && GAN.includes(x.yun[0]) && ZHI.includes(x.yun[1])) return x.yun[0]+x.yun[1];
+  return null;
+}
+function getHistH(x){ return (typeof x.h==='number' && x.h>=0 && x.h<12) ? x.h : 0; }
+function renderHistory(){
+  const h=JSON.parse(lsGet('tizhi_his')||'[]');
+  const box=document.getElementById('historyBox');
+  if(!h.length){box.style.display='none';return;}
+  box.style.display='block';
+  document.getElementById('historyList').innerHTML=h.map((x,i)=>{
+    const gz=getHistGz(x), gzStr = gz || '—';
+    const hour = (typeof x.h==='number' && x.h>=0 && x.h<12) ? T(SHI[x.h]) : '—';
+    const name = (x.name && x.name.trim()) ? x.name.trim() : '';
+    const line = `${x.y}年${x.m}月${x.d}日 ${hour} · ${gzStr}年` + (name?` ｜ ${esc(name)}`:'');
+    return `<div class="hist-item" onclick="openHistoryReport(${i})"><span class="hist-main">${line}</span><span class="hist-side">${esc(x.yun)}｜${esc(x.qi)}</span><span class="hist-del" onclick="deleteHistory(${i});event.stopPropagation();" title="删除本条">×</span><span class="hist-open">查看▸</span></div>`;
+  }).join('');
+}
+function openHistoryReport(idx){
+  const h=JSON.parse(lsGet('tizhi_his')||'[]');
+  const x=h[idx]; if(!x){toast('记录不存在');return;}
+  const gz=getHistGz(x); if(!gz){toast('该记录数据不完整，请重新辨识后保存');return;}
+  const hh=getHistH(x);
+  const name=(x.name&&x.name.trim())?x.name.trim():'';
+  lastBorn={y:x.y,m:x.m,d:x.d,h:hh,name}; lastBornObj={y:x.y,m:x.m,d:x.d,h:hh,name}; lastGz=gz;
+  rxMode='main'; renderRecipe();
+  openReport();
+}
+function deleteHistory(idx){
+  let list=JSON.parse(lsGet('tizhi_his')||'[]');
+  if(idx<0||idx>=list.length){return;}
+  list.splice(idx,1);
+  lsSet('tizhi_his',JSON.stringify(list)); renderHistory();
+}
+function clearHistory(){lsDel('tizhi_his');renderHistory();}
+renderHistory();
+</script>
+<script>
+/* ===== 初始化引导（下拉年份/月份/日 + 初始渲染）===== */
+(function(){
+  const y=document.getElementById('y'),m=document.getElementById('m'),d=document.getElementById('d');
+  const now=new Date().getFullYear();
+  for(let i=now;i>=1920;i--){y.add(new Option(i+(curLang==='zh'?'年':''), i));}
+  for(let i=1;i<=12;i++){m.add(new Option(i+(curLang==='zh'?'月':''), i));}
+  for(let i=1;i<=31;i++){d.add(new Option(i+(curLang==='zh'?'日':''), i));}
+  m.onchange=d.onchange=fillDays; fillDays();
+  y.value=now-30; m.value=1; d.value=1;
+  const verEl=document.querySelector('.ver'); if(verEl) verEl.textContent='先天体质辨识 · 版本 '+APP_VER+'（运气算法 v1.0）';
+  applyLang();
+})();
+</script>
+</body>
+</html>
