@@ -213,7 +213,7 @@
     <div class="sec"><h3 id="ui_sec3">三、综合先天体质倾向</h3><p id="sumText"></p><div class="pill" id="sumTags"></div></div>
     <div class="sec weak"><h3 id="ui_sec4">四、弱项与需注意</h3><div class="weak-box" id="weakBox"></div></div>
     <div class="sec"><h3 id="ui_sec5">五、日常养护与饮食建议</h3><div class="quote" id="ui_quote"></div><p id="tips"></p><div class="warn" id="ui_warn"></div></div>
-    <div class="sec recipe"><h3 id="ui_sec7">六、图文食疗方（一对一方）</h3><div class="rx-wrap" id="rxBox"></div></div>
+    <div class="sec recipe"><h3 id="ui_sec7">六、图文食疗方</h3><div class="rx-wrap" id="rxBox"></div></div>
     <div class="sec avoid"><h3 id="ui_sec6">七、宜忌要点（忌口）</h3><div class="weak-box" id="avoidBox"></div></div>
     <div class="note" id="note"></div>
     <button class="btn btn-report" id="ui_reportBtn" onclick="openReport()">生成体质报告（可转发）</button>
@@ -257,7 +257,7 @@ function lsDel(k){ try{localStorage.removeItem(k);}catch(e){delete _mem[k];} }
 const UI = {
   zh:{
     seal:'东方针灸中医馆', title:'先天体质辨识',
-    sub:'五运六气 · 辨先天禀赋倾向（科普推演）',
+    sub:'黃帝内經 · 辨先天禀赋倾向（科普推演）',
     quote:'「食岁谷以全其真，食间谷以保其精。」<br>——《素问·至真要大论》',
     warn:'⚠ 药物调养须由执业中医师辨证处方。本工具所陈饮食与调理方向仅作养生参考，不作诊疗依据。',
     inputLabel:'请选择您的出生日期', btn:'辨识我的先天体质',
@@ -275,7 +275,7 @@ const UI = {
     rContact:'六、到舘咨询 / 预约调理',
     rLabel:'禀赋标签',
     rDisc:'※ 本报告依据中医「五运六气」推算先天禀赋倾向，仅供养生参考，不作诊疗依据。',
-    rContactNote:'到舘咨询 / 预约电话：416 800 3978（本工具仅供养生科普，不提供在线开方；调理须经执业中医师面诊辨证）',
+    rContactNote:'診所预约电话：416 800 3978（本工具仅供养生科普，调理须经执业医师面诊辨证）綫上預約網址：www.Oclinic.ca',
     btnSave:'另存为', btnCopy:'复制文字', btnShare:'分享', btnClose:'关闭',
     toastCopy:'已复制，可粘贴到微信发给客人', toastNoShare:'当前环境不支持系统分享，已为您复制文字'
   },
@@ -1090,12 +1090,12 @@ function gzLabel(gz){
 
 /* ===== 十二时辰 ===== */
 const SHI=[
-  {zh:'子时',en:'Zi (23:00–01:00)'},{zh:'丑时',en:'Chou (01:00–03:00)'},
-  {zh:'寅时',en:'Yin (03:00–05:00)'},{zh:'卯时',en:'Mao (05:00–07:00)'},
-  {zh:'辰时',en:'Chen (07:00–09:00)'},{zh:'巳时',en:'Si (09:00–11:00)'},
-  {zh:'午时',en:'Wu (11:00–13:00)'},{zh:'未时',en:'Wei (13:00–15:00)'},
-  {zh:'申时',en:'Shen (15:00–17:00)'},{zh:'酉时',en:'You (17:00–19:00)'},
-  {zh:'戌时',en:'Xu (19:00–21:00)'},{zh:'亥时',en:'Hai (21:00–23:00)'}
+  {zh:'子时(23:00–01:00)',en:'23:00–01:00'},{zh:'丑时(01:00–03:00)',en:'01:00–03:00'},
+  {zh:'寅时(03:00–05:00)',en:'03:00–05:00'},{zh:'卯时(05:00–07:00)',en:'05:00–07:00'},
+  {zh:'辰时(07:00–09:00)',en:'07:00–09:00'},{zh:'巳时(09:00–11:00)',en:'09:00–11:00'},
+  {zh:'午时(11:00–13:00)',en:'11:00–13:00'},{zh:'未时 (13:00–15:00)',en:'13:00–15:00'},
+  {zh:'申时(15:00–17:00)',en:'15:00–17:00'},{zh:'酉时(17:00–19:00)',en:'17:00–19:00'},
+  {zh:'戌时(19:00–21:00)',en:'19:00–21:00'},{zh:'亥时 (21:00–23:00)',en:'21:00–23:00'}
 ];
 /* 综合体质结论 */
 function computeSum(gz){
