@@ -246,6 +246,7 @@
 </div>
 <div class="toast" id="toast"></div>
 <script src="rx-photos.js"></script>  <!-- 实拍图 base64 数据（canvas 导出用）；若缺失则自动降级 -->
+<script src="rx-en.js"></script>      <!-- 食疗方英文文案；若缺失则自动降级为中文 -->
 <script>
 /* ===== 安全 localStorage（本地 file:// 或隐私模式不会崩）===== */
 const _mem={};
@@ -835,16 +836,44 @@ function rxPhotoDrawSrc(key){
   if(B&&B[key]) return B[key];
   return rxPhotoSrc(key);
 }
+/* ===== 食疗方双语文案访问器 =====
+   zh：直接用 RECIPES / QI_RECIPE 里的中文字段；
+   en：优先取 rx-en.js 的 RX_EN[illKey]，缺失则回退中文（保证不崩）。 */
+function findRecipeByIll(key){
+  const mk=Object.keys(RECIPES).find(k=>RECIPES[k].ill===key);
+  if(mk) return RECIPES[mk];
+  const qk=Object.keys(QI_RECIPE).find(k=>QI_RECIPE[k].ill===key);
+  return qk?QI_RECIPE[qk]:null;
+}
+function rxText(key){
+  const zh=findRecipeByIll(key);
+  if(!zh) return null;
+  if(curLang==='zh') return zh;
+  const B=(typeof RX_EN!=='undefined'&&RX_EN)?RX_EN[key]:null;
+  if(!B) return zh;                       // 英文文案缺失 → 降级中文
+  return {
+    name:B.name||zh.name, effect:B.effect||zh.effect,
+    match:B.match||zh.match, desc:B.desc||zh.desc,
+    ing:(B.ing&&B.ing.length)?B.ing:zh.ing,
+    steps:(B.steps&&B.steps.length)?B.steps:zh.steps,
+    tip:B.tip||zh.tip, warn:B.warn||zh.warn,
+    ill:zh.ill
+  };
+}
+/* 按当前语言取「当前食疗方」的文案对象 */
+function curText(){
+  const R=curRecipe(); if(!R) return null;
+  return rxText(R.ill)||R;
+}
 function rxPhotoAlt(key){
-  const R=RECIPES[Object.keys(RECIPES).find(k=>RECIPES[k].ill===key)]||null;
-  if(R) return R.name;
-  const Q=QI_RECIPE[Object.keys(QI_RECIPE).find(k=>QI_RECIPE[k].ill===key)]||null;
-  return Q?Q.name:'食疗方实拍图';
+  const TX=rxText(key);                   // 按当前语言取名（EN 界面显示英文名）
+  if(TX) return TX.name;
+  return curLang==='zh'?'食疗方实拍图':'Food-therapy recipe photo';
 }
 function rxPhoto(key){
   const src=rxPhotoSrc(key);
   if(!src) return null;
-  return `<div class="rx-fig photo"><img src="${src}" alt="${esc(rxPhotoAlt(key))} 实拍图"><div class="rx-shade"></div></div>`;
+  return `<div class="rx-fig photo"><img src="${src}" alt="${esc(rxPhotoAlt(key))}"><div class="rx-shade"></div></div>`;
 }
 function rxThumb(key){
   const src=rxPhotoSrc(key);
@@ -1062,6 +1091,8 @@ const GAN_PY=['Jia','Yi','Bing','Ding','Wu','Ji','Geng','Xin','Ren','Gui'];
 const ZHI_PY=['Zi','Chou','Yin','Mao','Chen','Si','Wu','Wei','Shen','You','Xu','Hai'];
 
 let curLang = 'zh';
+/* 通用提示语（按语言） */
+function NEED_ASSESS(){ return curLang==='zh'?'请先辨识体质':'Please run the assessment first'; }
 const APP_VER = 'v2.1';
 const T = o => (typeof o==='string'? o : o[curLang]);
 function esc(s){return (s==null?'':(''+s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -1204,7 +1235,7 @@ function renderResult(gz){
   document.getElementById('tags').innerHTML=`<span class="tag">${yun.e[curLang]} ${yun.lv[curLang]}</span><span class="tag">${T(SI_NAME[qi.stKey])}</span>`;
   const labelObj=computeLabel(gz);
   const spR=specialYear(gz);
-  let lb=`<div class="lt">${U.labelTitle}</div><div class="ltag">${labelObj[curLang]}</div><div style="font-size:13px;color:var(--muted);margin-top:6px">标签＝五运主导 ＋ 当年六气偏向（司天·在泉分主上下半年）</div>`;
+  let lb=`<div class="lt">${U.labelTitle}</div><div class="ltag">${labelObj[curLang]}</div><div style="font-size:13px;color:var(--muted);margin-top:6px">${curLang==='zh'?'标签＝五运主导 ＋ 当年六气偏向（司天·在泉分主上下半年）':'Label = dominant Movement + the year\'s Six-Qi bias (supervising-heaven / at-the-spring govern the two halves of the year)'}</div>`;
   if(spR.length){ lb+=`<div class="badge">${spR.join('</div><div class="badge">')}</div>`; }
   document.getElementById('labelBox').innerHTML=lb;
   document.getElementById('yunText').textContent=yunT+' '+yun.s[curLang];
@@ -1249,6 +1280,9 @@ function applyLang(){
   SHI.forEach((s,i)=>{hh.add(new Option(T(s), i));});
   hh.value=hv;
   const tipEl=document.getElementById('ui_timeTip'); if(tipEl) tipEl.textContent=U.inputTime;
+  const verEl=document.querySelector('.ver');
+  if(verEl) verEl.textContent=(curLang==='zh'?'先天体质辨识 · 版本 ':'Inborn Constitution Assessment · Version ')+APP_VER+(curLang==='zh'?'（运气算法 v1.0）':' (Yunqi algorithm v1.0)');
+  renderHistory();
   document.getElementById('gzEn').textContent='';
   if(lastBorn) renderResult(getGanZhi(lastBorn.y,lastBorn.m,lastBorn.d));
   if(document.getElementById('reportModal').classList.contains('show')) openReport();
@@ -1278,11 +1312,14 @@ function yearAddOn(zhi){
 }
 function rxSectionHtml(R,illKey){
   const U=UI[curLang];
-  const ing=R.ing.map(x=>`<li>${esc(x)}</li>`).join('');
-  const stp=R.steps.map(x=>`<li>${esc(x)}</li>`).join('');
+  const T2=rxText(illKey)||R;              // 按当前语言取文案（EN 走 rx-en.js）
+  const ing=T2.ing.map(x=>`<li>${esc(x)}</li>`).join('');
+  const stp=T2.steps.map(x=>`<li>${esc(x)}</li>`).join('');
   const isQi=rxMode==='qi';
-  const other=isQi?RECIPES[lastGz[0]]:QI_RECIPE[QI[lastGz[1]].stKey];
+  const otherRaw=isQi?RECIPES[lastGz[0]]:QI_RECIPE[QI[lastGz[1]].stKey];
+  const other=rxText(otherRaw.ill)||otherRaw;
   const photo=rxPhoto(illKey);
+  const COL=curLang==='zh'?'：':': ';
   return `<div class="rx-main">
     ${photo?photo:`<div class="rx-fig">${rxIll(illKey)}</div>`}
     <div class="rx-fig-hold">
@@ -1290,15 +1327,15 @@ function rxSectionHtml(R,illKey){
       <span class="rx-badge alt">${esc(T(SI_NAME[QI[lastGz[1]].stKey]))}</span>
     </div>
     <div class="rx-body">
-      <div class="rx-name">${esc(R.name)}</div>
-      <div class="rx-effect">${esc(R.effect)}</div>
-      <div class="rx-desc">${esc(R.desc)}</div>
+      <div class="rx-name">${esc(T2.name)}</div>
+      <div class="rx-effect">${esc(T2.effect)}</div>
+      <div class="rx-desc">${esc(T2.desc)}</div>
       <div class="rx-h">${U.rxIng}</div>
       <ul class="rx-list">${ing}</ul>
       <div class="rx-h">${U.rxStep}</div>
       <ol class="rx-steps">${stp}</ol>
-      <div class="rx-tip"><b>${U.rxTip}：</b>${esc(R.tip)}<br><b>${U.rxYearTitle}：</b>${esc(yearAddOn(lastGz[1]))}</div>
-      <div class="rx-warn">⚠ ${U.rxWarn}：${esc(R.warn)}</div>
+      <div class="rx-tip"><b>${U.rxTip}${COL}</b>${esc(T2.tip)}<br><b>${U.rxYearTitle}${COL}</b>${esc(yearAddOn(lastGz[1]))}</div>
+      <div class="rx-warn">⚠ ${U.rxWarn}${COL}${esc(T2.warn)}</div>
       <div class="rx-actions">
         <button class="rx-btn" onclick="copyRecipe()">${U.rxCopy}</button>
         <button class="rx-btn solid" onclick="saveRecipeImg()">${U.rxSave}</button>
@@ -1318,22 +1355,26 @@ function renderRecipe(){
 }
 function toggleRecipe(){ rxMode = rxMode==='qi'?'main':'qi'; renderRecipe(); }
 function recipePlainText(){
-  const R=curRecipe(); if(!R) return '';
+  const TX=curText(); if(!TX) return '';
   const U=UI[curLang];
-  const L=[`【${R.name}】${R.effect}`,`${U.rxMatch}：${R.match}`,R.desc,`\n${U.rxIng}：`,...R.ing.map((x,i)=>`${i+1}. ${x}`),
-    `\n${U.rxStep}：`,...R.steps.map((x,i)=>`${i+1}. ${x}`),
-    `\n${U.rxTip}：${R.tip}`,`${U.rxYearTitle}：${yearAddOn(lastGz[1])}`,`⚠ ${U.rxWarn}：${R.warn}`];
+  const COL=curLang==='zh'?'：':': ';
+  const L=[curLang==='zh'?`【${TX.name}】${TX.effect}`:`${TX.name} — ${TX.effect}`,
+    `${U.rxMatch}${COL}${TX.match}`,TX.desc,`\n${U.rxIng}${COL}`,...TX.ing.map((x,i)=>`${i+1}. ${x}`),
+    `\n${U.rxStep}${COL}`,...TX.steps.map((x,i)=>`${i+1}. ${x}`),
+    `\n${U.rxTip}${COL}${TX.tip}`,`${U.rxYearTitle}${COL}${yearAddOn(lastGz[1])}`,`⚠ ${U.rxWarn}${COL}${TX.warn}`];
   return L.join('\n');
 }
 function copyRecipe(){
-  if(!curRecipe()){toast('请先辨识体质');return;}
+  if(!curRecipe()){toast(curLang==='zh'?'请先辨识体质':'Please run the assessment first');return;}
   copyText(recipePlainText());
   setTimeout(()=>toast(UI[curLang].rxCopied),1200);
 }
 /* 食疗方存为图片：直接用 canvas 绘制（不依赖 foreignObject，兼容性最好） */
 function saveRecipeImg(){
-  if(!curRecipe()){toast('请先辨识体质');return;}
+  if(!curRecipe()){toast(curLang==='zh'?'请先辨识体质':'Please run the assessment first');return;}
   const R=curRecipe();
+  const TX=rxText(R.ill)||R;               // 按当前语言取文案（EN 走 rx-en.js）
+  const COL=curLang==='zh'?'：':': ';
   const F='"PingFang SC","Microsoft YaHei",sans-serif';
   const C={bg:'#F7F2E7',card:'#FFFDF8',green:'#2F5D34',greenD:'#234A28',orange:'#C26A3C',ink:'#33312B',muted:'#6F6657',sand:'#EFE3D0',line:'#E0D2BA'};
   const W=750, pad=40, innerW=W-pad*2;
@@ -1345,34 +1386,51 @@ function saveRecipeImg(){
   const imgRatio=isPhoto?rxPhotoRatio(R.ill):280/240;
   img.onload=()=>{
     const ops=[]; let y=pad;
+    /* 换行：英文按单词边界（不拆词），中文按字符换行 */
     const wrap=(text,font,maxW)=>{ctx.font=font;const L=[];let line='';
-      for(const ch of (text||'')){const t=line+ch;if(ctx.measureText(t).width>maxW){if(line)L.push(line);line=ch;}else line=t;}
+      const s=String(text==null?'':text);
+      if(curLang==='en'){
+        for(const seg of s.split(/(\n)/)){
+          if(seg==='\n'){ if(line)L.push(line); line=''; continue; }
+          const words=seg.split(' ');
+          for(let i=0;i<words.length;i++){
+            const w=words[i]; if(w==='') continue;
+            const sp=(line?' ':'');
+            if(line && ctx.measureText(line+sp+w).width>maxW){ L.push(line); line=w; }
+            else { line += sp+w; }
+          }
+        }
+        if(line)L.push(line);
+        return L.length?L:[''];
+      }
+      for(const ch of s){const t=line+ch;if(ctx.measureText(t).width>maxW){if(line)L.push(line);line=ch;}else line=t;}
       if(line)L.push(line);return L;};
     const push=(type,text,font,lineH,color)=>{wrap(text,font,innerW).forEach(ln=>{ops.push({t:type,text:ln,y,font,color});y+=lineH;});};
     const figW=innerW, figH=Math.round(figW/imgRatio);   // 框高按图片实际比例贴合
     ops.push({t:'fig',y,w:figW,h:figH,photo:isPhoto});
     y+=figH+6;
-    push('name',R.name,'bold 36px '+F,50,C.greenD);
-    push('eff',R.effect,'bold 26px '+F,38,C.orange);
-    push('match',(curLang==='zh'?'五运六气配伍依据：':'Matched: ')+R.match,'22px '+F,32,C.muted);
+    push('name',TX.name,'bold 36px '+F,50,C.greenD);
+    push('eff',TX.effect,'bold 26px '+F,38,C.orange);
+    push('match',(curLang==='zh'?'五运六气配伍依据：':'Matched: ')+TX.match,'22px '+F,32,C.muted);
     y+=8;
     const U=UI[curLang];
     push('h',U.rxIng,'bold 26px '+F,38,C.green);
-    R.ing.forEach(x=>push('li','· '+x,'25px '+F,38,C.ink));
+    TX.ing.forEach(x=>push('li','· '+x,'25px '+F,38,C.ink));
     y+=6;
     push('h',U.rxStep,'bold 26px '+F,38,C.green);
-    R.steps.forEach((x,i)=>{
+    TX.steps.forEach((x,i)=>{
       const lines=wrap(x,'25px '+F,innerW-34);
       lines.forEach((ln,j)=>{ ops.push({t:j===0?'step0':'stepc',text:ln,y,num:i+1}); y+=38; });
     });
     y+=6;
     push('h',U.rxTip,'bold 26px '+F,38,C.green);
-    push('p',R.tip,'25px '+F,38,C.ink);
-    push('p',U.rxYearTitle+'：'+yearAddOn(lastGz[1]),'25px '+F,38,C.ink);
+    push('p',TX.tip,'25px '+F,38,C.ink);
+    push('p',U.rxYearTitle+COL+yearAddOn(lastGz[1]),'25px '+F,38,C.ink);
     y+=4;
-    push('warn','⚠ '+U.rxWarn+'：'+R.warn,'24px '+F,36,C.orange);
+    push('warn','⚠ '+U.rxWarn+COL+TX.warn,'24px '+F,36,C.orange);
     y+=10;
-    push('foot','依据五运六气先天禀赋推演 · 仅供养生参考，不作诊疗依据','22px '+F,32,C.muted);
+    push('foot',curLang==='zh'?'依据五运六气先天禀赋推演 · 仅供养生参考，不作诊疗依据'
+      :'Inferred from the inborn endowment of Five Movements & Six Qi · wellness reference only, not a basis for diagnosis','22px '+F,32,C.muted);
     y+=pad;
     const H=y;
     c.width=W; c.height=H;
@@ -1405,10 +1463,11 @@ function saveRecipeImg(){
     try{
       const a=document.createElement('a');
       a.href=c.toDataURL('image/png');
-      a.download=R.name+'.png';
+      const fn=(TX.name||'recipe').replace(/[\\/:*?"<>|]/g,'-')+'.png';
+      a.download=fn;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      toast('已保存：'+R.name+'.png');
-    }catch(e){ toast('当前环境不支持保存图片，请改用「复制此方」'); }
+      toast(curLang==='zh'?('已保存：'+fn):('Saved: '+fn));
+    }catch(e){ toast(curLang==='zh'?'当前环境不支持保存图片，请改用「复制此方」':'Image export not supported in this environment — please use "Copy recipe"'); }
   };
   img.onerror=()=>{ copyRecipe(); };
   img.src=photoSrc||('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(rxIll(R.ill)));
@@ -1434,13 +1493,14 @@ function getReportData(gz){
   const name = (lastBornObj && lastBornObj.name) ? lastBornObj.name : '';
   const safeName = esc(name);
   const R=RECIPES[gan];
+  const RT=rxText(R.ill)||R;               // 按当前语言取食疗方文案
   const rxLine = curLang==='zh'
-    ? `${R.name}——${R.effect}。食材：${R.ing.join('、')}。做法：${R.steps.join('')}要点：${R.tip}`
-    : `${R.name} — ${R.effect}. Ingredients: ${R.ing.join('; ')}. Method: ${R.steps.join(' ')} Key points: ${R.tip}`;
+    ? `${RT.name}——${RT.effect}。食材：${RT.ing.join('、')}。做法：${RT.steps.join('')}要点：${RT.tip}`
+    : `${RT.name} — ${RT.effect}. Ingredients: ${RT.ing.join('; ')}. Method: ${RT.steps.join(' ')} Key points: ${RT.tip}`;
   const birthLine = (curLang==='zh'
       ? `出生：${y}年${m}月${d}日 ${T(SHI[lastBornObj.h])} ｜ 干支纪年：${gz}年（以立春约2月4日为界）`
       : `Born: ${y}-${m}-${d} ${T(SHI[lastBornObj.h])} ｜ Stem-Branch year: ${gzLabel(gz)} (Start-of-Spring boundary)`)
-    + (name?` ｜ 客户：${safeName}`:'');
+    + (name?(curLang==='zh'?` ｜ 客户：${safeName}`:` | Client: ${safeName}`):'');
   return {
     clinic:U.seal, title:U.rptTitle, sub:U.rptSub,
     birthLine, name,
@@ -1449,15 +1509,16 @@ function getReportData(gz){
     conclTitle:U.rConcl, concl:sumObj.sum, conclNote,
     weakTitle:U.rWeak, weakText:weakObj.weakText, weakNote,
     careTitle:U.rCare, care:yun.tips[curLang]+'　'+yearDietFocus(zhi),
-    rxTitle:(curLang==='zh'?'四、图文食疗方':'IV. Illustrated food-therapy recipe'), rx:R, rxLine,
+    rxTitle:(curLang==='zh'?'四、图文食疗方':'IV. Illustrated food-therapy recipe'), rx:RT, rxLine,
     avoidTitle:U.rAvoid, avoid:avoidText,
     contactTitle:U.rContact, contact:U.rContactNote,
     disc:U.rDisc
   };
 }
 function openReport(){
-  if(!lastGz){toast('请先辨识体质');return;}
+  if(!lastGz){toast(curLang==='zh'?'请先辨识体质':'Please run the assessment first');return;}
   const D=getReportData(lastGz);
+  const C2=()=>(curLang==='zh'?'：':': ');   // 中英文冒号/空格分隔
   const tagsHtml=D.tags.map(t=>`<span class="tag">${t}</span>`).join('');
   document.getElementById('rptCard').innerHTML=`
     <div class="rpt-head">
@@ -1473,7 +1534,7 @@ function openReport(){
     <div class="rpt-sec"><h4>${D.careTitle}</h4><p>${D.care}</p></div>
     <div class="rpt-sec"><h4>${D.rxTitle}</h4>
       <div class="rpt-recipe">
-        ${rxPhotoSrc(D.rx.ill)?`<div class="rfig photo wide"><img src="${rxPhotoSrc(D.rx.ill)}" alt="${esc(D.rx.name)} 实拍图"></div>`:
+        ${rxPhotoSrc(D.rx.ill)?`<div class="rfig photo wide"><img src="${rxPhotoSrc(D.rx.ill)}" alt="${esc(D.rx.name)}"></div>`:
         `<div class="rpt-rx-row">
           <div class="rfig">${rxIll(D.rx.ill)}</div>
           <div class="rbody">
@@ -1484,9 +1545,9 @@ function openReport(){
         <div class="rbody rbody-wide">
           <div class="rname">${esc(D.rx.name)}</div>
           <div class="reff">${esc(D.rx.effect)}</div>
-          <div class="rline"><b>${UI[curLang].rxIng}：</b>${esc(D.rx.ing.join('；'))}</div>
-          <div class="rline"><b>${UI[curLang].rxStep}：</b>${esc(D.rx.steps.join(' '))}</div>
-          <div class="rline"><b>${UI[curLang].rxTip}：</b>${esc(D.rx.tip)}</div>
+          <div class="rline"><b>${UI[curLang].rxIng}${C2(D.rx)}</b>${esc(D.rx.ing.join(curLang==='zh'?'；':'; '))}</div>
+          <div class="rline"><b>${UI[curLang].rxStep}${C2(D.rx)}</b>${esc(D.rx.steps.join(' '))}</div>
+          <div class="rline"><b>${UI[curLang].rxTip}${C2(D.rx)}</b>${esc(D.rx.tip)}</div>
           <div class="rline" style="color:#C26A3C">⚠ ${esc(D.rx.warn)}</div>
         </div>
       </div>
@@ -1495,7 +1556,7 @@ function openReport(){
     <div class="rpt-box">
       <div class="rt">${D.contactTitle}</div>
       <div class="rp">416 800 3978</div>
-      <div class="rn">到院面诊辨证后调理（本工具不开方）</div>
+      <div class="rn">${curLang==='zh'?'到院面诊辨证后调理（本工具不开方）':'In-clinic consultation &amp; differentiated care (this tool does not prescribe)'}</div>
     </div>
     <div class="rpt-disc">${D.disc}</div>`;
   document.getElementById('rptImgBox').innerHTML='';
@@ -1513,7 +1574,20 @@ function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+
 function wrapText(ctx,text,font,maxW){
   ctx.font=font;
   const lines=[]; let line='';
-  for(const ch of (text||'')){
+  const s=String(text==null?'':text);
+  if(curLang==='en'){                        // 英文按单词换行，不拆词
+    for(const seg of s.split(/(\n)/)){
+      if(seg==='\n'){ if(line)lines.push(line); line=''; continue; }
+      for(const w of seg.split(' ')){
+        if(w==='') continue;
+        if(line && ctx.measureText(line+' '+w).width>maxW){ lines.push(line); line=w; }
+        else line = line? line+' '+w : w;
+      }
+    }
+    if(line)lines.push(line);
+    return lines.length?lines:[''];
+  }
+  for(const ch of s){
     if(ch==='\n'){lines.push(line);line='';continue;}
     const t=line+ch;
     if(ctx.measureText(t).width>maxW){ if(line) lines.push(line); line=ch; }else line=t;
@@ -1521,17 +1595,19 @@ function wrapText(ctx,text,font,maxW){
   if(line)lines.push(line);
   return lines;
 }
-function drawPills(ctx,tags,x,y,maxW,font,fg,bg){
+/* 彩色标签行：measure=true 时只计算占位高度不绘制（英文标签更长易折行） */
+function drawPills(ctx,tags,x,y,maxW,font,fg,bg,measure){
   ctx.font=font;ctx.textBaseline='middle';ctx.textAlign='center';
   let cx=x,cy=y;const padX=18,h=46,gap=14;
   for(const t of tags){const w=ctx.measureText(t).width+padX*2;
     if(cx+w>maxW+2){cx=x;cy+=h+gap;}
-    roundRect(ctx,cx,cy,w,h,23);ctx.fillStyle=bg;ctx.fill();
-    ctx.fillStyle=fg;ctx.fillText(t,cx+w/2,cy+h/2+1);cx+=w+gap;}
+    if(!measure){roundRect(ctx,cx,cy,w,h,23);ctx.fillStyle=bg;ctx.fill();
+      ctx.fillStyle=fg;ctx.fillText(t,cx+w/2,cy+h/2+1);}
+    cx+=w+gap;}
   return cy+h;
 }
 function saveReport(){
-  if(!lastGz){toast('请先辨识体质');return;}
+  if(!lastGz){toast(NEED_ASSESS);return;}
   const _raw=getReportData(lastGz);
   const _strip=s=>(s==null?'':(''+s)).replace(/<[^>]+>/g,'');
   const D={tags:_raw.tags, name:_raw.name};
@@ -1563,8 +1639,13 @@ function saveReport(){
   if(D.name){ add({t:'cname',text:D.name,y}); y+=42; }
   add({t:'cline',y}); y+=24;
   pushWrap('cp',D.birthLine,'28px '+F,innerW,42); y+=10;
-  add({t:'cpills',tags:D.tags,y}); y+=64;
-  pushWrap('clabel',D.label,'bold 34px '+F,innerW,48); y+=22;
+  /* 大号禀赋标签在上（clabel），彩色标签行在下（cpills） */
+  pushWrap('clabel',D.label,'bold 34px '+F,innerW,48); y+=18;
+  /* 英文标签较长易折行，先量出彩色标签行的实际占位高度再排后续内容 */
+  const _pillFont='26px '+F;
+  const _pillEnd=drawPills(ctx,D.tags,pad,y,innerW,_pillFont,C.green,'#EAF0EA',true);
+  ctx.textAlign='left'; ctx.textBaseline='top';   // 恢复画布状态，避免影响后续绘制
+  add({t:'cpills',tags:D.tags,y}); y+=(_pillEnd-y)+18;
   function section(head,body){
     add({t:'ch',text:head,y}); y+=54;
     pushWrap('cp',body,'28px '+F,innerW,42); y+=20;
@@ -1598,16 +1679,16 @@ function saveReport(){
     })();
     y+=figH+18;
   }
-  pushWrap('cp',UI[curLang].rxIng+'：'+RX.ing.join('；'),'24px '+F,innerW,36);
-  pushWrap('cp',UI[curLang].rxStep+'：'+RX.steps.join(' '),'24px '+F,innerW,36);
-  pushWrap('cp',UI[curLang].rxTip+'：'+RX.tip,'24px '+F,innerW,36);
+  pushWrap('cp',UI[curLang].rxIng+(curLang==='zh'?'：':': ')+RX.ing.join(curLang==='zh'?'；':'; '),'24px '+F,innerW,36);
+  pushWrap('cp',UI[curLang].rxStep+(curLang==='zh'?'：':': ')+RX.steps.join(' '),'24px '+F,innerW,36);
+  pushWrap('cp',UI[curLang].rxTip+(curLang==='zh'?'：':': ')+RX.tip,'24px '+F,innerW,36);
   pushWrap('cpw','⚠ '+RX.warn,'24px '+F,innerW,36); y+=12;
   section(D.avoidTitle,D.avoid);
   const cb=wrapText(ctx,D.contact,'bold 30px '+F,innerW-36);
   const cbH=cb.length*44+52;
   add({t:'cbox',title:D.contactTitle,lines:cb,h:cbH,y}); y+=cbH+20;
   pushWrap('cd',D.disc,'22px '+F,innerW,32); y+=10;
-  add({t:'cver',text:'先天体质辨识 · 版本 '+APP_VER,y}); y+=26;
+  add({t:'cver',text:(curLang==='zh'?'先天体质辨识 · 版本 ':'Inborn Constitution Assessment · Version ')+APP_VER,y}); y+=26;
   y+=pad;
   c.width=W; c.height=y;
   ctx.fillStyle=C.bg; ctx.fillRect(0,0,W,y);
@@ -1615,7 +1696,7 @@ function saveReport(){
   for(const o of ops){
     if(o.t==='ctitle'){ctx.font='bold 44px '+F;ctx.fillStyle=C.greenD;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.text,W/2,o.y+30);}
     else if(o.t==='csub'){ctx.font='24px '+F;ctx.fillStyle=C.muted;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.text,W/2,o.y+17);}
-    else if(o.t==='cname'){ctx.font='bold 26px '+F;ctx.fillStyle=C.orange;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('客户：'+o.text,W/2,o.y+20);}
+    else if(o.t==='cname'){ctx.font='bold 26px '+F;ctx.fillStyle=C.orange;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText((curLang==='zh'?'客户：':'Client: ')+o.text,W/2,o.y+20);}
     else if(o.t==='cline'){ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(pad,o.y);ctx.lineTo(W-pad,o.y);ctx.stroke();}
     else if(o.t==='cp'){ctx.font='28px '+F;ctx.fillStyle=C.ink;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.text,pad,o.y);}
     else if(o.t==='rfig'){const fx=o.x!=null?o.x:pad;ctx.fillStyle='#F4EAD8';roundRect(ctx,fx,o.y,o.w,o.h,12);ctx.fill();
@@ -1635,9 +1716,9 @@ function saveReport(){
     else if(o.t==='reff'){ctx.font='bold 24px '+F;ctx.fillStyle=C.orange;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.text,o.x!=null?o.x:pad,o.y);}
     else if(o.t==='rmatch'){ctx.font='21px '+F;ctx.fillStyle=C.muted;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.text,o.x!=null?o.x:pad,o.y);}
     else if(o.t==='cpw'){ctx.font='24px '+F;ctx.fillStyle=C.orange;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.text,pad,o.y);}
-    else if(o.t==='ch'){ctx.font='bold 31px '+F;ctx.textBaseline='top';ctx.fillStyle=C.orange;ctx.fillRect(pad,o.y+4,8,30);ctx.fillStyle=C.greenD;ctx.fillText(o.text,pad+18,o.y);}
-    else if(o.t==='cpills'){drawPills(ctx,o.tags,pad,o.y,innerW,'26px '+F,C.green,'#EAF0EA');}
-    else if(o.t==='clabel'){ctx.font='bold 34px '+F;ctx.fillStyle=C.greenD;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.text,W/2,o.y+24);}
+    else if(o.t==='ch'){ctx.font='bold 31px '+F;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillStyle=C.orange;ctx.fillRect(pad,o.y+4,8,30);ctx.fillStyle=C.greenD;ctx.fillText(o.text,pad+18,o.y);}
+    else if(o.t==='cpills'){drawPills(ctx,o.tags,pad,o.y,innerW,'26px '+F,C.green,'#EAF0EA');ctx.textAlign='left';ctx.textBaseline='top';}
+    else if(o.t==='clabel'){ctx.font='bold 34px '+F;ctx.fillStyle=C.greenD;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.text,W/2,o.y+18);}
     else if(o.t==='cbox'){ctx.fillStyle='#FBF1E8';roundRect(ctx,pad,o.y,innerW,o.h,14);ctx.fill();
         ctx.strokeStyle=C.orange;ctx.lineWidth=2;roundRect(ctx,pad,o.y,innerW,o.h,14);ctx.stroke();
         ctx.font='bold 27px '+F;ctx.fillStyle=C.greenD;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.title,pad+18,o.y+14);
@@ -1650,9 +1731,9 @@ function saveReport(){
     try{
       const a=document.createElement('a');
       a.href=c.toDataURL('image/png');
-      const fname=(D.name? D.name+'_':'')+'先天体质报告.png';
+      const fname=(D.name? D.name+'_':'')+(curLang==='zh'?'先天体质报告':'Inborn-Constitution-Report')+'.png';
       a.download=fname; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      toast('报告图片已保存：'+fname);
+      toast(curLang==='zh'?('报告图片已保存：'+fname):('Report image saved: '+fname));
     }catch(e){ toast('当前环境不支持保存图片，请改用「复制文字」'); }
   };
   const _paintRx=()=>{ for(const o of ops){ if(o.t==='rfig' && rxBake.img.naturalWidth){
@@ -1675,7 +1756,7 @@ function saveReport(){
 
 /* 复制文字 / 分享 */
 function copyReport(){
-  if(!lastGz){toast('请先辨识体质');return;}
+  if(!lastGz){toast(NEED_ASSESS);return;}
   const D=getReportData(lastGz);
   const txt=`${D.clinic}\n${D.title}\n${D.birthLine}\n\n${D.labelTitle}\n${D.label}\n\n${D.conclTitle}\n${D.concl}\n${D.conclNote}\n\n${D.weakTitle}\n${D.weakText}\n${D.weakNote}\n\n${D.careTitle}\n${D.care}\n\n${D.rxTitle}\n${D.rxLine}\n⚠ ${D.rx.warn}\n\n${D.avoidTitle}\n${D.avoid}\n\n${D.contactTitle}\n${D.contact}\n\n${D.disc}`;
   copyText(txt);
@@ -1688,11 +1769,11 @@ function copyText(t){
 function fallbackCopy(t){
   const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';
   document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,ta.value.length);
-  try{document.execCommand('copy');toast(UI[curLang].toastCopy);}catch(e){toast('请长按文字选择复制');}
+  try{document.execCommand('copy');toast(UI[curLang].toastCopy);}catch(e){toast(curLang==='zh'?'请长按文字选择复制':'Please long-press to select and copy');}
   document.body.removeChild(ta);
 }
 function shareReport(){
-  if(!lastGz){toast('请先辨识体质');return;}
+  if(!lastGz){toast(NEED_ASSESS);return;}
   const D=getReportData(lastGz);
   const txt=`${D.clinic} · ${D.title}\n${D.birthLine}\n${D.labelTitle}\n${D.label}\n\n${D.conclTitle}\n${D.concl}\n${D.conclNote}\n\n${D.weakTitle}\n${D.weakText}\n${D.weakNote}\n\n${D.careTitle}\n${D.care}\n\n${D.rxTitle}\n${D.rxLine}\n⚠ ${D.rx.warn}\n\n${D.avoidTitle}\n${D.avoid}\n\n${D.contactTitle}\n${D.contact}\n\n${D.disc}`;
   if(navigator.share){navigator.share({title:D.title,text:txt}).catch(()=>{});}
@@ -1730,8 +1811,12 @@ function renderHistory(){
     const gz=getHistGz(x), gzStr = gz || '—';
     const hour = (typeof x.h==='number' && x.h>=0 && x.h<12) ? T(SHI[x.h]) : '—';
     const name = (x.name && x.name.trim()) ? x.name.trim() : '';
-    const line = `${x.y}年${x.m}月${x.d}日 ${hour} · ${gzStr}年` + (name?` ｜ ${esc(name)}`:'');
-    return `<div class="hist-item" onclick="openHistoryReport(${i})"><span class="hist-main">${line}</span><span class="hist-side">${esc(x.yun)}｜${esc(x.qi)}</span><span class="hist-del" onclick="deleteHistory(${i});event.stopPropagation();" title="删除本条">×</span><span class="hist-open">查看▸</span></div>`;
+    const line = curLang==='zh'
+      ? `${x.y}年${x.m}月${x.d}日 ${hour} · ${gzStr}年` + (name?` ｜ ${esc(name)}`:'')
+      : `${x.y}-${x.m}-${x.d} ${hour} · ${gzStr}` + (name?` | ${esc(name)}`:'');
+    const sep = curLang==='zh' ? '｜' : ' | ';
+    const openTxt = curLang==='zh' ? '查看▸' : 'View ▸';
+    return `<div class="hist-item" onclick="openHistoryReport(${i})"><span class="hist-main">${line}</span><span class="hist-side">${esc(x.yun)}${sep}${esc(x.qi)}</span><span class="hist-del" onclick="deleteHistory(${i});event.stopPropagation();" title="${curLang==='zh'?'删除本条':'Delete'}">×</span><span class="hist-open">${openTxt}</span></div>`;
   }).join('');
 }
 function openHistoryReport(idx){
@@ -1763,7 +1848,7 @@ renderHistory();
   for(let i=1;i<=31;i++){d.add(new Option(i+(curLang==='zh'?'日':''), i));}
   m.onchange=d.onchange=fillDays; fillDays();
   y.value=now-30; m.value=1; d.value=1;
-  const verEl=document.querySelector('.ver'); if(verEl) verEl.textContent='先天体质辨识 · 版本 '+APP_VER+'（运气算法 v1.0）';
+  const verEl=document.querySelector('.ver'); if(verEl) verEl.textContent=(curLang==='zh'?'先天体质辨识 · 版本 ':'Inborn Constitution Assessment · Version ')+APP_VER+(curLang==='zh'?'（运气算法 v1.0）':' (Yunqi algorithm v1.0)');
   applyLang();
 })();
 </script>
