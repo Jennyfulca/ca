@@ -14,6 +14,7 @@ desktop.ini
 
 # IDE / 工具缓存
 .workbuddy-ai/
+.tmp/
 
 # 凭据相关（切勿提交）
 GitHub token/

@@ -70,6 +70,15 @@
   .history .hist-del:active{background:#fbeae6;}
   .clear{background:none;border:none;color:var(--orange);cursor:pointer;font-size:15px;font-family:inherit;margin-top:10px;font-weight:bold;}
   .disclaimer{font-size:14px;color:var(--muted);text-align:center;margin-top:22px;line-height:1.7;border-top:1px solid var(--line);padding-top:14px;}
+  .contact-strip{max-width:560px;margin:16px auto 0;background:#FBF1E8;border:1.5px solid var(--orange);border-radius:12px;
+    padding:12px 14px;text-align:center;}
+  .contact-strip .cs-row{font-size:13.5px;line-height:2.05;color:var(--ink);}
+  .contact-strip .cs-row .rwa{display:inline-flex;align-items:center;gap:4px;color:var(--green-d);font-weight:bold;}
+  .contact-strip .cs-row .rwa svg{width:15px;height:15px;flex:none;}
+  .contact-strip .cs-row a{color:var(--orange);text-decoration:none;border-bottom:1px solid rgba(194,106,60,.45);font-weight:bold;}
+  .contact-strip .cs-wa{margin-top:10px;}
+  .contact-strip .cs-wa img{width:150px!important;height:150px!important;border:5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.12);border-radius:8px;display:inline-block;}
+  .contact-strip .cs-cap{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.55;}
   footer{text-align:center;color:var(--orange);font-size:15px;margin-top:18px;letter-spacing:2px;}
   .ver{text-align:center;color:var(--muted);font-size:12px;margin-top:4px;letter-spacing:1px;}
 
@@ -94,11 +103,17 @@
   .rpt-box{background:#FBF1E8;border:1.5px solid var(--orange);border-radius:11px;padding:11px 13px;margin-top:8px;text-align:center;word-break:break-word!important;}
   .rpt-box .rt{font-size:13.5px!important;color:var(--green-d);font-weight:bold;margin-bottom:4px;}
   .rpt-box .rp{font-size:16px!important;color:var(--orange);font-weight:bold;letter-spacing:1px;}
+  .rpt-box .rp a,.rpt-box .rn a{color:var(--orange);text-decoration:none;border-bottom:1px solid rgba(194,106,60,.45);font-weight:bold;}
+  .rpt-box .rp a:active,.rpt-box .rn a:active{opacity:.6;}
   .rpt-box .rn{font-size:11px!important;color:var(--muted);margin-top:4px;line-height:1.55;}
+  .rpt-box .rwa{display:inline-flex;align-items:center;gap:4px;}
+  .rpt-box .rwa svg{width:15px;height:15px;flex:none;}
   .rpt-disc{font-size:10.5px!important;color:var(--muted);text-align:center;margin-top:12px;line-height:1.65;border-top:1px dashed var(--line);padding-top:9px;word-break:break-word!important;}
   .rpt-qr{text-align:center;margin-top:12px;max-width:100%;}
   .rpt-qr canvas{width:168px!important;height:168px!important;border:6px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.12);border-radius:8px;max-width:100%;}
+  .rpt-qr img.waqrimg{width:168px!important;height:168px!important;border:6px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.12);border-radius:8px;max-width:100%;display:inline-block;}
   .rpt-qr .cap{font-size:11px!important;color:var(--muted);margin-top:7px;line-height:1.55;}
+  .rpt-qr .cap a{color:var(--orange);text-decoration:none;border-bottom:1px solid rgba(194,106,60,.45);}
   .rpt-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
   .rbtn{flex:1 1 0;min-width:0!important;padding:13px 6px;border:none;border-radius:11px;background:var(--green);color:#fff;
     font-size:15px!important;font-weight:bold;cursor:pointer;font-family:inherit;min-height:50px;}
@@ -226,6 +241,7 @@
   </div>
 
   <div class="disclaimer" id="ui_disc"></div>
+  <div class="contact-strip" id="contactStrip"></div>
   <footer id="ui_footer">— 上工治未病 · 顺天时而养 —</footer>
   <div class="ver">先天体质辨识 · 版本 v2.1</div>
 </div>
@@ -247,6 +263,7 @@
 <div class="toast" id="toast"></div>
 <script src="rx-photos.js"></script>  <!-- 实拍图 base64 数据（canvas 导出用）；若缺失则自动降级 -->
 <script src="rx-en.js"></script>      <!-- 食疗方英文文案；若缺失则自动降级为中文 -->
+<script src="wa-qr.js"></script>        <!-- WhatsApp 二维码 base64（canvas 导出用）；若缺失则自动降级 -->
 <script>
 /* ===== 安全 localStorage（本地 file:// 或隐私模式不会崩）===== */
 const _mem={};
@@ -276,7 +293,7 @@ const UI = {
     rContact:'六、到舘咨询 / 预约调理',
     rLabel:'禀赋标签',
     rDisc:'※ 本报告依据中医「五运六气」推算先天禀赋倾向，仅供养生参考，不作诊疗依据。',
-    rContactNote:'診所预约电话：416 800 3978（本工具仅供养生科普，调理须经执业医师面诊辨证）綫上預約網址：www.Oclinic.ca',
+    rContactNote:'咨詢電話：416 800 3978 綫上預約：www.Oclinic.ca',
     btnSave:'另存为', btnCopy:'复制文字', btnShare:'分享', btnClose:'关闭',
     toastCopy:'已复制，可粘贴到微信发给客人', toastNoShare:'当前环境不支持系统分享，已为您复制文字'
   },
@@ -300,7 +317,7 @@ const UI = {
     rContact:'VI. In-clinic consultation / appointment',
     rLabel:'Endowment label',
     rDisc:'※ This report infers inborn endowment tendency per TCM "Five Movements & Six Qi," for wellness reference only, not a basis for diagnosis or treatment.',
-    rContactNote:'In-clinic consultation / appointment: 416 800 3978 or Book Online with Registered Practitioners at www.Oclinic.ca',
+    rContactNote:'Consultation: 416 800 3978　Online booking: www.Oclinic.ca',
     btnSave:'Save', btnCopy:'Copy', btnShare:'Share', btnClose:'Close',
     toastCopy:'Copied — paste to WeChat for your client', toastNoShare:'System share unavailable; text copied instead'
   }
@@ -836,6 +853,18 @@ function rxPhotoDrawSrc(key){
   if(B&&B[key]) return B[key];
   return rxPhotoSrc(key);
 }
+/* ===== 诊所联系方式 / WhatsApp 预约 =====
+   页面显示用相对路径 wa-qr.png；canvas 导出用 wa-qr.js 提供的 base64（file:// 下相对路径会污染画布）。 */
+const CLINIC_PHONE='416 800 3978';
+const BOOKING_URL='https://www.Oclinic.ca';
+const BOOKING_HOST='www.Oclinic.ca';
+const WA_LINK=(typeof RX_WA_LINK!=='undefined')?RX_WA_LINK:'https://wa.me/message/TP6JD77PGH2DM1?src=qr';
+const WA_SHORT='WhatsApp';
+const WA_QR_SRC=(typeof RX_WA_QR!=='undefined')?RX_WA_QR:'wa-qr.png';
+/* WhatsApp 小图标（内联 SVG，避免额外网络请求） */
+const WA_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.03s.87 2.35.99 2.51c.12.17 1.71 2.62 4.15 3.67.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg>';
+/* canvas 绘制用二维码源：优先 base64（wa-qr.js），缺失时回退相对路径 */
+function waQrDrawSrc(){ return (typeof RX_WA_QR!=='undefined')?RX_WA_QR:'wa-qr.png'; }
 /* ===== 食疗方双语文案访问器 =====
    zh：直接用 RECIPES / QI_RECIPE 里的中文字段；
    en：优先取 rx-en.js 的 RX_EN[illKey]，缺失则回退中文（保证不崩）。 */
@@ -1258,6 +1287,16 @@ function toggleLang(){
   const btn=document.getElementById('langBtn'); if(btn) btn.textContent = curLang==='zh' ? 'EN' : '中';
   applyLang();
 }
+/* 页面底部联系方式（含可点击的预约链接与 WhatsApp 二维码） */
+function renderContactStrip(){
+  const el=document.getElementById('contactStrip'); if(!el) return;
+  const zh=curLang==='zh';
+  el.innerHTML=`
+    <div class="cs-row"><span class="rwa">${WA_ICON}<span>${zh?'咨詢電話':'Consultation'}</span></span>&nbsp;${esc(CLINIC_PHONE)}</div>
+    <div class="cs-row"><span class="rwa">${WA_ICON}<span>${zh?'綫上預約':'Online booking'}</span></span>&nbsp;<a href="${BOOKING_URL}" target="_blank" rel="noopener">${esc(BOOKING_HOST)}</a></div>
+    <div class="cs-wa"><img src="${WA_QR_SRC}" alt="${zh?'WhatsApp 预约二维码':'WhatsApp booking QR code'}"></div>
+    <div class="cs-cap">${zh?'扫描二维码，WhatsApp 直接预约咨询':'Scan to chat &amp; book on WhatsApp'} · <a href="${WA_LINK}" target="_blank" rel="noopener">${esc(WA_SHORT)}</a></div>`;
+}
 function applyLang(){
   const U=UI[curLang];
   document.documentElement.lang = curLang==='zh' ? 'zh-CN' : 'en';
@@ -1265,6 +1304,7 @@ function applyLang(){
     const el=document.getElementById('ui_'+id); if(el) el.innerHTML=U[id];
   });
   document.getElementById('ui_disc').innerHTML=U.disc;
+  renderContactStrip();
   document.getElementById('btnSave').textContent=U.btnSave;
   document.getElementById('btnCopy').textContent=U.btnCopy;
   document.getElementById('btnShare').textContent=U.btnShare;
@@ -1555,8 +1595,12 @@ function openReport(){
     <div class="rpt-sec weak"><h4>${D.avoidTitle}</h4><p>${D.avoid}</p></div>
     <div class="rpt-box">
       <div class="rt">${D.contactTitle}</div>
-      <div class="rp">416 800 3978</div>
-      <div class="rn">${curLang==='zh'?'到院面诊辨证后调理（本工具不开方）':'In-clinic consultation &amp; differentiated care (this tool does not prescribe)'}</div>
+      <div class="rp"><span class="rwa">${WA_ICON}<span>${curLang==='zh'?'咨詢電話':'Consultation'}</span></span>&nbsp;${esc(CLINIC_PHONE)}</div>
+      <div class="rn"><span class="rwa">${WA_ICON}<span>${curLang==='zh'?'綫上預約':'Online booking'}</span></span>&nbsp;<a href="${BOOKING_URL}" target="_blank" rel="noopener">${esc(BOOKING_HOST)}</a></div>
+      <div class="rpt-qr">
+        <img class="waqrimg" id="waQrImg" src="${WA_QR_SRC}" alt="${curLang==='zh'?'WhatsApp 预约二维码':'WhatsApp booking QR code'}">
+        <div class="cap">${curLang==='zh'?'扫描二维码，WhatsApp 直接预约咨询':'Scan to chat &amp; book on WhatsApp'} · <a href="${WA_LINK}" target="_blank" rel="noopener">${esc(WA_SHORT)}</a></div>
+      </div>
     </div>
     <div class="rpt-disc">${D.disc}</div>`;
   document.getElementById('rptImgBox').innerHTML='';
@@ -1684,9 +1728,16 @@ function saveReport(){
   pushWrap('cp',UI[curLang].rxTip+(curLang==='zh'?'：':': ')+RX.tip,'24px '+F,innerW,36);
   pushWrap('cpw','⚠ '+RX.warn,'24px '+F,innerW,36); y+=12;
   section(D.avoidTitle,D.avoid);
-  const cb=wrapText(ctx,D.contact,'bold 30px '+F,innerW-36);
-  const cbH=cb.length*44+52;
-  add({t:'cbox',title:D.contactTitle,lines:cb,h:cbH,y}); y+=cbH+20;
+  /* —— 第六条：咨询/预约 + WhatsApp 二维码 —— */
+  const waImg=new Image(); waImg.src=waQrDrawSrc();
+  const _waSize=150;                                   // 二维码边长
+  const _waCap=(curLang==='zh'?'扫描二维码，WhatsApp 直接预约咨询':'Scan to chat &amp; book on WhatsApp');
+  /* 电话与预约网址分两行，避免网址被拆行 */
+  const cbL1=(curLang==='zh'?`咨詢電話：${CLINIC_PHONE}`:`Consultation: ${CLINIC_PHONE}`);
+  const cbL2=(curLang==='zh'?`綫上預約：${BOOKING_HOST}`:`Online booking: ${BOOKING_HOST}`);
+  const cb=[...wrapText(ctx,cbL1,'bold 30px '+F,innerW-36),...wrapText(ctx,cbL2,'bold 30px '+F,innerW-36)];
+  const cbH=cb.length*44+52+_waSize+46;               // 文字 + 二维码（含标题与说明）
+  add({t:'cbox',title:D.contactTitle,lines:cb,h:cbH,y,waY:y+cb.length*44+52,waSize:_waSize,waCap:_waCap}); y+=cbH+20;
   pushWrap('cd',D.disc,'22px '+F,innerW,32); y+=10;
   add({t:'cver',text:(curLang==='zh'?'先天体质辨识 · 版本 ':'Inborn Constitution Assessment · Version ')+APP_VER,y}); y+=26;
   y+=pad;
@@ -1722,7 +1773,16 @@ function saveReport(){
     else if(o.t==='cbox'){ctx.fillStyle='#FBF1E8';roundRect(ctx,pad,o.y,innerW,o.h,14);ctx.fill();
         ctx.strokeStyle=C.orange;ctx.lineWidth=2;roundRect(ctx,pad,o.y,innerW,o.h,14);ctx.stroke();
         ctx.font='bold 27px '+F;ctx.fillStyle=C.greenD;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.title,pad+18,o.y+14);
-        ctx.font='bold 30px '+F;ctx.fillStyle=C.orange;o.lines.forEach((ln,i)=>ctx.fillText(ln,pad+18,o.y+50+i*44));}
+        ctx.font='bold 30px '+F;ctx.fillStyle=C.orange;o.lines.forEach((ln,i)=>ctx.fillText(ln,pad+18,o.y+50+i*44));
+        /* WhatsApp 二维码：居中 + 下方说明 */
+        const qs=o.waSize||150;
+        const qx=Math.round((W-qs)/2), qy=o.waY;
+        ctx.fillStyle='#fff';roundRect(ctx,qx-6,qy-6,qs+12,qs+12,10);ctx.fill();
+        ctx.strokeStyle='#E0D2BA';ctx.lineWidth=1.5;roundRect(ctx,qx-6,qy-6,qs+12,qs+12,10);ctx.stroke();
+        if(waImg.complete&&waImg.naturalWidth){ctx.drawImage(waImg,qx,qy,qs,qs);}
+        ctx.font='20px '+F;ctx.fillStyle=C.muted;ctx.textAlign='center';ctx.textBaseline='top';
+        ctx.fillText(o.waCap||'',W/2,qy+qs+14);
+        ctx.textAlign='left';ctx.textBaseline='top';}
     else if(o.t==='cd'){ctx.font='22px '+F;ctx.fillStyle=C.muted;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(o.text,pad,o.y);}
     else if(o.t==='cver'){ctx.font='20px '+F;ctx.fillStyle=C.muted;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.text,W/2,o.y+13);}
   }
@@ -1743,14 +1803,23 @@ function saveReport(){
         ctx.save(); roundRect(ctx,fx,o.y,o.w,o.h,12); ctx.clip();
         ctx.fillStyle='#EFE7D8'; ctx.fillRect(fx,o.y,o.w,o.h);
         ctx.drawImage(rxBake.img,fx,o.y,dw,dh); ctx.restore();
-      } else { ctx.drawImage(rxBake.img,fx,o.y,o.w,o.h); } } } };
-  if(rxBake.img.complete && rxBake.img.naturalWidth){ _dl(); }
+      } else { ctx.drawImage(rxBake.img,fx,o.y,o.w,o.h); } } }
+    /* WhatsApp 二维码单独绘制（cbox 内） */
+    for(const o of ops){ if(o.t==='cbox'){
+        const qs=o.waSize||150, qx=Math.round((W-qs)/2), qy=o.waY;
+        if(waImg.complete&&waImg.naturalWidth){ ctx.drawImage(waImg,qx,qy,qs,qs); }
+      } } };
+  const _rxReady=rxBake.img.complete && rxBake.img.naturalWidth;
+  const _waReady=waImg.complete && waImg.naturalWidth;
+  if(_rxReady && _waReady){ _dl(); }
   else{
     let done=false;
     const fin=()=>{ if(done) return; done=true; _paintRx(); _dl(); };
     rxBake.img.onload=fin; rxBake.img.onerror=fin;
-    setTimeout(fin,900);
+    waImg.onload=fin;    waImg.onerror=fin;
+    setTimeout(fin,1200);
     rxBake.img.src=rxBake.src;
+    if(!waImg.complete) waImg.src=waImg.src;
   }
 }
 
@@ -1758,7 +1827,8 @@ function saveReport(){
 function copyReport(){
   if(!lastGz){toast(NEED_ASSESS);return;}
   const D=getReportData(lastGz);
-  const txt=`${D.clinic}\n${D.title}\n${D.birthLine}\n\n${D.labelTitle}\n${D.label}\n\n${D.conclTitle}\n${D.concl}\n${D.conclNote}\n\n${D.weakTitle}\n${D.weakText}\n${D.weakNote}\n\n${D.careTitle}\n${D.care}\n\n${D.rxTitle}\n${D.rxLine}\n⚠ ${D.rx.warn}\n\n${D.avoidTitle}\n${D.avoid}\n\n${D.contactTitle}\n${D.contact}\n\n${D.disc}`;
+  const waLine=(curLang==='zh'?`WhatsApp 預約：${WA_LINK}`:`WhatsApp booking: ${WA_LINK}`);
+  const txt=`${D.clinic}\n${D.title}\n${D.birthLine}\n\n${D.labelTitle}\n${D.label}\n\n${D.conclTitle}\n${D.concl}\n${D.conclNote}\n\n${D.weakTitle}\n${D.weakText}\n${D.weakNote}\n\n${D.careTitle}\n${D.care}\n\n${D.rxTitle}\n${D.rxLine}\n⚠ ${D.rx.warn}\n\n${D.avoidTitle}\n${D.avoid}\n\n${D.contactTitle}\n${D.contact}\n${waLine}\n\n${D.disc}`;
   copyText(txt);
 }
 function copyText(t){
@@ -1775,7 +1845,8 @@ function fallbackCopy(t){
 function shareReport(){
   if(!lastGz){toast(NEED_ASSESS);return;}
   const D=getReportData(lastGz);
-  const txt=`${D.clinic} · ${D.title}\n${D.birthLine}\n${D.labelTitle}\n${D.label}\n\n${D.conclTitle}\n${D.concl}\n${D.conclNote}\n\n${D.weakTitle}\n${D.weakText}\n${D.weakNote}\n\n${D.careTitle}\n${D.care}\n\n${D.rxTitle}\n${D.rxLine}\n⚠ ${D.rx.warn}\n\n${D.avoidTitle}\n${D.avoid}\n\n${D.contactTitle}\n${D.contact}\n\n${D.disc}`;
+  const waLine=(curLang==='zh'?`WhatsApp 預約：${WA_LINK}`:`WhatsApp booking: ${WA_LINK}`);
+  const txt=`${D.clinic} · ${D.title}\n${D.birthLine}\n${D.labelTitle}\n${D.label}\n\n${D.conclTitle}\n${D.concl}\n${D.conclNote}\n\n${D.weakTitle}\n${D.weakText}\n${D.weakNote}\n\n${D.careTitle}\n${D.care}\n\n${D.rxTitle}\n${D.rxLine}\n⚠ ${D.rx.warn}\n\n${D.avoidTitle}\n${D.avoid}\n\n${D.contactTitle}\n${D.contact}\n${waLine}\n\n${D.disc}`;
   if(navigator.share){navigator.share({title:D.title,text:txt}).catch(()=>{});}
   else {copyReport();toast(UI[curLang].toastNoShare);}
 }
